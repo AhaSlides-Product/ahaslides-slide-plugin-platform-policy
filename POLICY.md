@@ -1,9 +1,9 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.25
+- **Version:** 1.26
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
-- **Last updated:** 19 November 2026
+- **Last updated:** 5 December 2026
 - **Sole approver of changes:** Dave
 
 > This is the canonical, agent-readable source of the policy. The human-readable,
@@ -326,7 +326,7 @@ submission, and you do not need to build for them yourself:
 
 - It supports **Report / Export** features.
 - The **Slides Agent** can create and edit it. (The slide type itself needs no AI features.)
-- It uses and complies with the **SDK**.
+- It uses and complies with the **SDK**, including who writes answers (below).
 - **Real-time and persistent** data is recorded correctly.
 
 The fleet checks and, where needed, makes these work before a slide type goes live. **No slide
@@ -337,6 +337,28 @@ rule, by changing this policy. They apply to the Self-paced View too (see below)
 They stay **functional checks**: the fleet QA check tests every one of them on every run, and a
 failing guarantee holds the slide type back from going live until the fleet makes it work. It is
 never downgraded to advice, and never charged to you as a not-passed result.
+
+### Answers are each participant's own
+
+This is part of SDK compliance: what an answer is, who may write one, and where everything else goes.
+
+- **An answer is one participant's own response**, written only by that participant from the audience
+ app (the Audience view or the Self-paced View), under their own participant id. No participant id is
+ reserved for the host: an answer under a made-up id, such as `host` or `host-<bucket>`, breaks this rule.
+- **Two exceptions**, both written from the presenter canvas and both tied to a real participant's
+ existing answer:
+  - **A host rescore** of an existing answer, sent under that player's real participant id, with
+   `rescoreAnswerId` pointing at the answer.
+  - **Bonus results** on an existing answer, through `createAnswerResults`.
+- **Slide state is never an answer.** Host game state, phases, shared boards, counters, heartbeats and
+ presence go on the live relay's session state (`RelayClient` `sessionState`, published by the canvas)
+ or in the presenter-written slide config (slide attributes).
+
+The fleet QA check tests this on every submit and resubmit: it flags a slide type whose presenter
+canvas, or any other code path that is not the participant's own, writes an answer outside the two
+exceptions. Such a slide type fails the SDK compliance guarantee and is held back from going live
+(section 4) until its answers follow this rule. The AhaSlides server will also refuse those writes
+once it enforces participant tokens on answers.
 
 ### QA standard for a Self-paced View
 
@@ -579,6 +601,7 @@ approved it, and each approved change is recorded below.
 | 1.23 | 6 November 2026 | Corrected the automatic samples wording to match how it runs (SLPL-1084). Samples are created when a new slide type is first published, or on approval if it has no publish step, topping up to 5 and keeping any the submitter saved. Submitters may save any number from 1. A live slide type with a publish step gets any missing samples when an update is published. If the update moves to a new page, its samples are rebuilt, replacing any saved; on the same page, saved samples carry over. Other live slide types are not affected. | Dave |
 | 1.24 | 6 November 2026 | UI style rules restated (SLPL-1833, Dave). The Settings view (the editing view) must always comply with the design system and respect the presentation's theme settings, whatever the UI style. The UI style covers four views: Presenting (Canvas), Audience, Self-paced and Report; Standard means all four comply with the design system and respect the theme settings; Immersive gives the developer full creative freedom, while partly aligning with the design system and theme is encouraged for continuity with other slide types in the same presentation. Immersive is only for games and simulation activities where immersion is an important part of the UX; otherwise a slide type is Standard. Sections 2 and 6 updated; the views are now named Settings, Presenting, Audience, Self-paced and Report. | Dave |
 | 1.25 | 19 November 2026 | Scoring must match Leaderboard points (SLPL-2846, Tony). A slide type with Leaderboard points No never returns a scored result in any answer path: 0 points, no `CORRECT` / `WRONG` verdict, no streak `COUNT` / `BREAK`. A slide type with Leaderboard points Yes returns a scored result for a correct answer. The field decides: Yes reaches the leaderboard through the `Scored` search keyword or the `enableLeaderboardScoring` opt-in, No uses neither. New scoring check: Slide Lab runs the answer handler on a sample answer on every submit and resubmit, and a No slide type that scores is a broken function (not passed); a Yes slide type no sample answer scores is flagged in the notes. Sections 2, 4 and 5 updated. | Dave |
+| 1.26 | 5 December 2026 | Answers are each participant's own (SLPL-4113, Tony). An answer is one participant's own response, written only by that participant from the audience app under their own participant id; no participant id is reserved for the host, and an answer under a made-up id such as `host` or `host-<bucket>` breaks the rule. Two exceptions, both from the presenter canvas on a real participant's existing answer: a host rescore under that player's real participant id (`rescoreAnswerId`), and bonus results (`createAnswerResults`). Slide state (host game state, phases, shared boards, counters, heartbeats, presence) goes on the relay's session state or the presenter-written slide config, never on answers. Part of SDK compliance: the fleet QA check tests it on every submit and resubmit, and a slide type that breaks it is held from going live; the server will refuse such writes once it enforces participant tokens on answers. Section 5 updated. | Pending - Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
