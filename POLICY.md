@@ -1,9 +1,9 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.26
+- **Version:** 1.27
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
-- **Last updated:** 5 December 2026
+- **Last updated:** 8 December 2026
 - **Sole approver of changes:** Dave
 
 > This is the canonical, agent-readable source of the policy. The human-readable,
@@ -307,6 +307,7 @@ A slide type **must**:
 
 - Handle **edge cases** gracefully.
 - **Score only as its Leaderboard points field says** (below).
+- Use **same-origin frames** only with approval, and never run malicious code in them (below).
 
 ### Scoring matches Leaderboard points
 
@@ -329,6 +330,22 @@ type's answer handler on sample answers and compares the result with the field. 
 points No slide type that scores is a broken function: the submission is not passed, with the answer path and the result it returned. A Yes slide
 type that no sample answer scores is flagged in the check's notes, because the sample cannot know
 every slide type's correct answer.
+
+### Same-origin frames (`setting.allowSameOrigin`)
+
+By default the host frames a slide type in an opaque sandbox. A manifest with `setting.allowSameOrigin`
+makes the host frame the page with `allow-same-origin` instead, so it gets its own origin.
+
+- **Only for a stated need the opaque sandbox cannot meet**: nested same-origin frames,
+  `BroadcastChannel`, or YouTube's origin check. State the need in the submission.
+- **It takes effect only on an approved (published) slide type**, never on a draft. The host apps
+  honour the key only for an approved slide type; no id is hard-coded.
+- **Every review round of a slide type with the key gets the same-origin security audit**, and one
+  forbidden pattern rejects it. Forbidden: `eval`, `new Function` and string timers; access to
+  `parent`, `top` or `opener` outside the SDK; `document.cookie`; `credentials: 'include'` or credentialed
+  XHR; scripts or iframes from undeclared origins; service workers; obfuscated or packed code; `postMessage`
+  listeners without an origin check.
+- **First two**: `youtube-quiz` and `quiz-battle`.
 
 ### What the fleet ensures, not you
 
@@ -614,7 +631,8 @@ approved it, and each approved change is recorded below.
 | 1.23 | 6 November 2026 | Corrected the automatic samples wording to match how it runs (SLPL-1084). Samples are created when a new slide type is first published, or on approval if it has no publish step, topping up to 5 and keeping any the submitter saved. Submitters may save any number from 1. A live slide type with a publish step gets any missing samples when an update is published. If the update moves to a new page, its samples are rebuilt, replacing any saved; on the same page, saved samples carry over. Other live slide types are not affected. | Dave |
 | 1.24 | 6 November 2026 | UI style rules restated (SLPL-1833, Dave). The Settings view (the editing view) must always comply with the design system and respect the presentation's theme settings, whatever the UI style. The UI style covers four views: Presenting (Canvas), Audience, Self-paced and Report; Standard means all four comply with the design system and respect the theme settings; Immersive gives the developer full creative freedom, while partly aligning with the design system and theme is encouraged for continuity with other slide types in the same presentation. Immersive is only for games and simulation activities where immersion is an important part of the UX; otherwise a slide type is Standard. Sections 2 and 6 updated; the views are now named Settings, Presenting, Audience, Self-paced and Report. | Dave |
 | 1.25 | 19 November 2026 | Scoring must match Leaderboard points (SLPL-2846, Tony). A slide type with Leaderboard points No never returns a scored result in any answer path: 0 points, no `CORRECT` / `WRONG` verdict, no streak `COUNT` / `BREAK`. A slide type with Leaderboard points Yes returns a scored result for a correct answer. The field decides: Yes reaches the leaderboard through the `Scored` search keyword or the `enableLeaderboardScoring` opt-in, No uses neither. New scoring check: Slide Lab runs the answer handler on a sample answer on every submit and resubmit, and a No slide type that scores is a broken function (not passed); a Yes slide type no sample answer scores is flagged in the notes. Sections 2, 4 and 5 updated. | Dave |
-| 1.26 | 5 December 2026 | Answers are each participant's own (SLPL-4113, Tony). An answer is one participant's own response, written only by that participant from the audience app (the Audience view or the Self-paced View) under their own participant id; no participant id is reserved for the host, and an answer under a made-up id such as `host` or `host-<bucket>` breaks the rule. Two exceptions, both from the presenter canvas for a real participant: a host rescore of that player's existing answer under their real participant id, and bonus results. Slide state (host game state, phases, shared boards, counters, heartbeats, presence) goes on the live relay (session state from the canvas; participant state, presence or host inbox from a phone) or the presenter-written slide config, never on answers. The calls and fields now live only in the SDK documentation's "Who writes an answer", which section 5 links instead of repeating them. Part of SDK compliance: the fleet QA check tests it on every submit and resubmit, and a slide type that breaks it is held from going live. Slide types already live that break it keep running, are not unpublished and are brought into line on their next update; the server will refuse such writes once it enforces participant tokens on answers (no date set). Also settled the three Self-paced View replay decisions by what has shipped and dropped their *Pending* notes: each replay is its own attempt stored apart from the live session (presentation version 0, labelled with the attempt); the leaderboard counts the highest-scoring attempt, or the latest when the presentation is set to; the report export lists every attempt (how PDF export shows them stays open); there is no replay cap. Section 2 now says live and self-paced answers share storage only within a self-paced presentation, and a replay's answers are read through the SDK. Sections 2 and 5 updated. | Pending - Dave |
+| 1.26 | 4 December 2026 | Same-origin frames (SLPV-432, Tony). A manifest `setting.allowSameOrigin` frames the slide type with `allow-same-origin`, only for a stated need the opaque sandbox cannot meet, only once approved (published), never a draft, and never by hard-coded id. Every review round of a slide type with it runs the same-origin security audit and is rejected on any forbidden pattern (`eval`, `new Function`, string timers, `parent` / `top` / `opener` access outside the SDK, `document.cookie`, credentialed requests, undeclared scripts or iframes, service workers, obfuscated code, `postMessage` listeners without an origin check). `youtube-quiz` and `quiz-battle` are the first two. Section 5 updated. | Dave |
+| 1.27 | 8 December 2026 | Answers are each participant's own (SLPL-4113, Tony). An answer is one participant's own response, written only by that participant from the audience app (the Audience view or the Self-paced View) under their own participant id; no participant id is reserved for the host, and an answer under a made-up id such as `host` or `host-<bucket>` breaks the rule. Two exceptions, both from the presenter canvas for a real participant: a host rescore of that player's existing answer under their real participant id, and bonus results. Slide state (host game state, phases, shared boards, counters, heartbeats, presence) goes on the live relay (session state from the canvas; participant state, presence or host inbox from a phone) or the presenter-written slide config, never on answers. The calls and fields now live only in the SDK documentation's "Who writes an answer", which section 5 links instead of repeating them. Part of SDK compliance: the fleet QA check tests it on every submit and resubmit, and a slide type that breaks it is held from going live. Slide types already live that break it keep running, are not unpublished and are brought into line on their next update; the server will refuse such writes once it enforces participant tokens on answers (no date set). Also settled the three Self-paced View replay decisions by what has shipped and dropped their *Pending* notes: each replay is its own attempt stored apart from the live session (presentation version 0, labelled with the attempt); the leaderboard counts the highest-scoring attempt, or the latest when the presentation is set to; the report export lists every attempt (how PDF export shows them stays open); there is no replay cap. Section 2 now says live and self-paced answers share storage only within a self-paced presentation, and a replay's answers are read through the SDK. Sections 2 and 5 updated. | Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
