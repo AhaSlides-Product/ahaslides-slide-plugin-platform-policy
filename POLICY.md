@@ -358,7 +358,7 @@ Only three differences are allowed, because self-paced play has no presenter rou
  a swap, a steal) move score between players, and no answer of the player's own carries that move.
  Such a type scores each turn at submit in both modes, the same way, and in live play only the host
  adds one settlement at the end, so each player's score is what its ledger holds then (a host bonus,
- negative where the player lost score). Self-paced play has no rivals and no host, so the score is
+ negative where the player lost score; it moves points only, never a verdict or a streak). Self-paced play has no rivals and no host, so the score is
  what the player's own turns reached at their best. Example: Treasure Hunt, where other hunters'
  raids and swaps move gold; the host settles each hunt at the gold its ledger holds at the end.
 
