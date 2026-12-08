@@ -1,9 +1,9 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.26
+- **Version:** 1.27
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
-- **Last updated:** 4 December 2026
+- **Last updated:** 8 December 2026
 - **Sole approver of changes:** Dave
 
 > This is the canonical, agent-readable source of the policy. The human-readable,
@@ -88,8 +88,11 @@ a slide type built on the slide-type marketplace platform (feature flag `slideTy
  presentations, and every rule in sections 5 and 6 still applies to them.
 - **Same content, same settings.** It reads the same slide content and settings as the other views,
  honours every host setting the Audience view honours (for example hidden results, closed
- submission, time limit, multiple submissions) and uses the same answer storage, so an answer given in
- one view is restored in the other. Any setting only it uses lives in the Settings view.
+ submission, time limit, multiple submissions) and uses the same answer storage, so in a self-paced
+ presentation an answer given in one view is restored in the other. A replay is a separate attempt
+ whose answers are stored apart from the live session's (decision 1 below), so the view reads its
+ answers through the SDK, never at a fixed presentation version. Any setting only it uses lives in
+ the Settings view.
 - **One merged design, not a stack.** The Canvas and the participant's input become one screen
  designed for the slide type's own mechanic, as if the projector were a touch screen in the learner's
  hand. It is not the Canvas above the Audience view, and not one layout reused for every slide type.
@@ -117,19 +120,27 @@ a slide type built on the slide-type marketplace platform (feature flag `slideTy
  view), hidden from the Slide Type selector and used in courses and AhaSlides Games, are planned. They
  are not accepted yet; this policy will be updated before they are.
 
-#### Decisions still open for the Self-paced View
+#### Self-paced View decisions
 
-Four calls are settled by what has shipped: the manifest field and file (`selfPacedUrl`,
-`/self-paced-view.html`), how presenter-driven steps work with no presenter (the learner's own answer
-reveals), the SDK contract (host navigation bar and the `xprops` above) and where it runs (the
-Audience app in self-paced presentations). These remain open, and rules that depend on them are marked
-*Pending tech decision (Loi)* or *Pending product decision*:
+Settled by what has shipped: the manifest field and file (`selfPacedUrl`, `/self-paced-view.html`),
+how presenter-driven steps work with no presenter (the learner's own answer reveals), the SDK contract
+(host navigation bar and the `xprops` above) and where it runs (the Audience app in self-paced
+presentations). The three replay decisions, listed as open until version 1.25, are now settled by
+what has shipped too. The fields are in the [SDK documentation](https://github.com/AhaSlides-Product/aha-slide-plugin/blob/staging/packages/standalone/DOCS.md).
 
-1. **Replay and attempt storage**: how a learner's repeated attempts are stored.
-2. **Which attempt counts** in reports, export and leaderboards: first, best or latest; and how
- reports and PDF export show several attempts.
-3. **Replay cap (product)**: whether a presenter can cap or lock replays, for example for a graded
- test.
+1. **Replay and attempt storage (shipped).** Each replay (a Retake, or a play inside a course) is
+ its own attempt with its own id. Its answers are stored apart from the live session's, under
+ presentation version 0 and labelled with the attempt. The SDK reads return the current attempt's
+ answers, and a new attempt starts without the last attempt's state saved on the device.
+2. **Which attempt counts (shipped).** The self-paced leaderboard counts each learner's
+ highest-scoring attempt, or their latest attempt when the presentation is set to count the last
+ one. The self-paced report export lists every attempt: each learner's number of tries and
+ first-try accuracy, and each answer with who sent it and whether it was a Retake or an
+ assignment. How the PDF export shows several attempts is still open.
+3. **Replay cap (shipped: none).** A presenter turns Retake on or off for a presentation, but cannot
+ cap or lock the number of replays; the platform only limits how fast a learner starts new
+ attempts. A slide type needs no cap handling. A cap, if one is added, is a product decision, and
+ this policy will be updated before it ships.
 
 ## 3. How you submit
 
@@ -343,7 +354,7 @@ submission, and you do not need to build for them yourself:
 
 - It supports **Report / Export** features.
 - The **Slides Agent** can create and edit it. (The slide type itself needs no AI features.)
-- It uses and complies with the **SDK**.
+- It uses and complies with the **SDK**, including who writes answers (below).
 - **Real-time and persistent** data is recorded correctly.
 
 The fleet checks and, where needed, makes these work before a slide type goes live. **No slide
@@ -354,6 +365,33 @@ rule, by changing this policy. They apply to the Self-paced View too (see below)
 They stay **functional checks**: the fleet QA check tests every one of them on every run, and a
 failing guarantee holds the slide type back from going live until the fleet makes it work. It is
 never downgraded to advice, and never charged to you as a not-passed result.
+
+### Answers are each participant's own
+
+This is part of SDK compliance: what an answer is, who may write one, and where everything else goes.
+This section states the rule. The calls and fields for each case are in the SDK documentation,
+section 8, ["Who writes an answer"](https://github.com/AhaSlides-Product/aha-slide-plugin/blob/staging/packages/standalone/DOCS.md#who-writes-an-answer), which owns them.
+
+- **An answer is one participant's own response**, written only by that participant from the audience
+ app (the Audience view or the Self-paced View), under their own participant id. No participant id is
+ reserved for the host: an answer under a made-up id, such as `host` or `host-<bucket>`, breaks this rule.
+- **Two exceptions**, both written from the presenter canvas and both for a real participant:
+  - **A host rescore** of that player's existing answer, sent under their real participant id.
+  - **Bonus results** for that player.
+- **Slide state is never an answer.** Host game state, phases, shared boards, counters, heartbeats
+ and presence are slide state. Slide state goes on the live relay (session state from the canvas;
+ participant state, presence or host inbox from a phone) or in the presenter-written slide config,
+ never on answers.
+
+The fleet QA check tests this on every submit and resubmit: it flags a slide type whose presenter
+canvas, or any other code path that is not the participant's own, writes an answer outside the two
+exceptions. Such a slide type fails the SDK compliance guarantee and is held back from going live
+(section 4) until its answers follow this rule.
+
+**Slide types already live** that break this rule keep running and are not unpublished. Each is
+brought into line on its next update: that update's submit or resubmit is held like any other until
+its answers follow the rule. The AhaSlides server will also refuse those writes once it enforces
+participant tokens on answers; no date is set for that yet.
 
 ### QA standard for a Self-paced View
 
@@ -379,9 +417,8 @@ fullscreen desktop. A new Gen4 slide type without a working one does not pass. T
  crowd (a poll, a word cloud) shows the learner's own answer marked within the results so far.
 - **Replays work.** The learner can play again; each attempt starts from a clean state, and an
  earlier attempt's result is not lost or mixed into the new one. Leaving and coming back resumes
- or restarts cleanly, never half-way through a broken state.
- *Pending tech decision (Loi): how attempts are stored (open decision 1).*
- *Pending product decision: if a presenter can cap or lock replays, the view respects that setting.*
+ or restarts cleanly, never half-way through a broken state. Attempts are stored as section 2
+ describes (decision 1); there is no replay cap to respect (decision 3).
 - **It fits any screen.** It works from a small phone to a fullscreen desktop, in portrait and
  landscape, and survives a resize or rotation mid-attempt.
 - **It works embedded.** It runs inside an embedding frame and makes no assumption that it owns the
@@ -393,14 +430,12 @@ fullscreen desktop. A new Gen4 slide type without a working one does not pass. T
 **The fleet-owned guarantees above cover the Self-paced View too:**
 
 - **Report / Export**: self-paced answers appear in reports and export, and it is clear which attempt
- is counted. *Pending tech decision (Loi): first, best or latest attempt, and how several attempts
- are shown (open decision 2).*
+ is counted (section 2, decision 2).
 - **Slides Agent**: a slide the Slides Agent creates or edits works in the Self-paced View with no
  extra steps, because the view reads the same content and settings (section 2).
 - **SDK**: the view uses and complies with the SDK, including the navigation contract (section 2).
 - **Real-time and persistent data**: every attempt is recorded correctly, and a slide type with
- Leaderboard points set to Yes adds the counted attempt's points only.
- *Pending tech decision (Loi): attempt storage and which attempt counts (open decisions 1 and 2).*
+ Leaderboard points set to Yes adds the counted attempt's points only (section 2, decisions 1 and 2).
 
 ## 6. UI / UX standard (owner: Lan)
 
@@ -597,6 +632,7 @@ approved it, and each approved change is recorded below.
 | 1.24 | 6 November 2026 | UI style rules restated (SLPL-1833, Dave). The Settings view (the editing view) must always comply with the design system and respect the presentation's theme settings, whatever the UI style. The UI style covers four views: Presenting (Canvas), Audience, Self-paced and Report; Standard means all four comply with the design system and respect the theme settings; Immersive gives the developer full creative freedom, while partly aligning with the design system and theme is encouraged for continuity with other slide types in the same presentation. Immersive is only for games and simulation activities where immersion is an important part of the UX; otherwise a slide type is Standard. Sections 2 and 6 updated; the views are now named Settings, Presenting, Audience, Self-paced and Report. | Dave |
 | 1.25 | 19 November 2026 | Scoring must match Leaderboard points (SLPL-2846, Tony). A slide type with Leaderboard points No never returns a scored result in any answer path: 0 points, no `CORRECT` / `WRONG` verdict, no streak `COUNT` / `BREAK`. A slide type with Leaderboard points Yes returns a scored result for a correct answer. The field decides: Yes reaches the leaderboard through the `Scored` search keyword or the `enableLeaderboardScoring` opt-in, No uses neither. New scoring check: Slide Lab runs the answer handler on a sample answer on every submit and resubmit, and a No slide type that scores is a broken function (not passed); a Yes slide type no sample answer scores is flagged in the notes. Sections 2, 4 and 5 updated. | Dave |
 | 1.26 | 4 December 2026 | Same-origin frames (SLPV-432, Tony). A manifest `setting.allowSameOrigin` frames the slide type with `allow-same-origin`, only for a stated need the opaque sandbox cannot meet, only once approved (published), never a draft, and never by hard-coded id. Every review round of a slide type with it runs the same-origin security audit and is rejected on any forbidden pattern (`eval`, `new Function`, string timers, `parent` / `top` / `opener` access outside the SDK, `document.cookie`, credentialed requests, undeclared scripts or iframes, service workers, obfuscated code, `postMessage` listeners without an origin check). `youtube-quiz` and `quiz-battle` are the first two. Section 5 updated. | Dave |
+| 1.27 | 8 December 2026 | Answers are each participant's own (SLPL-4113, Tony). An answer is one participant's own response, written only by that participant from the audience app (the Audience view or the Self-paced View) under their own participant id; no participant id is reserved for the host, and an answer under a made-up id such as `host` or `host-<bucket>` breaks the rule. Two exceptions, both from the presenter canvas for a real participant: a host rescore of that player's existing answer under their real participant id, and bonus results. Slide state (host game state, phases, shared boards, counters, heartbeats, presence) goes on the live relay (session state from the canvas; participant state, presence or host inbox from a phone) or the presenter-written slide config, never on answers. The calls and fields now live only in the SDK documentation's "Who writes an answer", which section 5 links instead of repeating them. Part of SDK compliance: the fleet QA check tests it on every submit and resubmit, and a slide type that breaks it is held from going live. Slide types already live that break it keep running, are not unpublished and are brought into line on their next update; the server will refuse such writes once it enforces participant tokens on answers (no date set). Also settled the three Self-paced View replay decisions by what has shipped and dropped their *Pending* notes: each replay is its own attempt stored apart from the live session (presentation version 0, labelled with the attempt); the leaderboard counts the highest-scoring attempt, or the latest when the presentation is set to; the report export lists every attempt (how PDF export shows them stays open); there is no replay cap. Section 2 now says live and self-paced answers share storage only within a self-paced presentation, and a replay's answers are read through the SDK. Sections 2 and 5 updated. | Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
