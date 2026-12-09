@@ -179,7 +179,9 @@ is signed off.
 - **Where to create it**: in the Presenter app, **Profile > Public profile**.
 - **Checked at submit**: Slide Lab refuses **Submit for review** (a new slide type or an update)
  until the owning account has such a profile, and links to where to create it.
-- **Approval puts the page live**: approving a slide type adds a **developer** role to the owner's
+- **Approval puts the page live**: the submit and publish checks test the profile's settings (name,
+ headline and short bio filled, visibility Everyone), not whether the page is live yet. Approving a
+ slide type adds a **developer** role to the owner's
  profile, which makes the page live. There is no separate profile review.
 - **Checked again at publish**: a profile hidden, set to anything but Everyone, or removed since
  submit blocks publishing the slide type and its updates until it is public again.
