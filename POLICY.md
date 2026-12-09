@@ -186,7 +186,8 @@ is signed off.
 - **Checked again at publish**: a profile hidden, set to anything but Everyone, or removed since
  submit blocks publishing the slide type and its updates until it is public again.
 - **Slide types already live**: developers whose slide types are live when the rule takes effect get
- **30 days** to make their profile public. After that, their updates are refused until they do. Their
+ **30 days** to make their profile public. The submit and publish checks above do not apply to them
+ during those 30 days; after that, their updates are refused until they do. Their
  live slide types **stay up**: no slide type is unpublished for this rule.
 - **Slide types AhaSlides builds**: they sit under **one AhaSlides team profile**, which meets the
  same rule. It is not an exemption.
