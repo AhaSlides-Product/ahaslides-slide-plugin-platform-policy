@@ -1,9 +1,9 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.28
+- **Version:** 1.29
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
-- **Last updated:** 8 December 2026
+- **Last updated:** 9 December 2026
 - **Sole approver of changes:** Dave
 
 > This is the canonical, agent-readable source of the policy. The human-readable,
@@ -167,6 +167,31 @@ Whichever method you use, you choose a submission type:
 The difference is only in *how the implementation reaches us*: upload the files, or reference a live
 in-repo build. The submission package in section 2 is required either way.
 
+### Your public Profile page (required)
+
+**Every slide type developer must have a public AhaSlides Profile page.** Users see who built each
+slide type, and the page is how they find you. The rule takes effect when version 1.29 of this policy
+is signed off.
+
+- **What counts as public**: a Profile page on the AhaSlides account that owns the slide type, with
+ its **name**, **headline** and **short bio** filled, and its visibility set to **Everyone** (listed
+ in the Library and searchable). "Anyone with the link" and "Only me" do not count.
+- **Where to create it**: in the Presenter app, **Profile > Public profile**.
+- **Checked at submit**: Slide Lab refuses **Submit for review** (a new slide type or an update)
+ until the owning account has such a profile, and links to where to create it.
+- **Approval puts the page live**: approving a slide type adds a **developer** role to the owner's
+ profile, which makes the page live. There is no separate profile review.
+- **Checked again at publish**: a profile hidden, set to anything but Everyone, or removed since
+ submit blocks publishing the slide type and its updates until it is public again.
+- **Slide types already live**: developers whose slide types are live when the rule takes effect get
+ **30 days** to make their profile public. After that, their updates are refused until they do. Their
+ live slide types **stay up**: no slide type is unpublished for this rule.
+- **Slide types AhaSlides builds**: they sit under **one AhaSlides team profile**, which meets the
+ same rule. It is not an exemption.
+- **Where it shows**: the slide type's page in the Library and the slide picker show
+ `By <developer name>`, linking to the developer's profile (section 4, "How slide types are labelled
+ in the picker").
+
 ## 4. Approval and going live
 
 There is **no human QA or UI / UX review** of a submission, with one exception: a Gen 4 slide type
@@ -282,6 +307,9 @@ The Slide Picker shows who built each slide type and whether it has proven itsel
  votes). The state is recomputed automatically, with the ratings. Lan, Lily, Amber and Trent can force
  the Beta badge on or off for any slide type.
 - **No "New" badge.** The New badge is dropped from the picker.
+- **Developer profile link**: the slide picker and the slide type's Library page show
+ `By <developer name>`, linking to the developer's public Profile page (section 3, "Your public
+ Profile page"). Slide types AhaSlides builds link to the AhaSlides team profile.
 
 ### Feedback reaches the developer
 
@@ -675,6 +703,7 @@ approved it, and each approved change is recorded below.
 | 1.26 | 4 December 2026 | Same-origin frames (SLPV-432, Tony). A manifest `setting.allowSameOrigin` frames the slide type with `allow-same-origin`, only for a stated need the opaque sandbox cannot meet, only once approved (published), never a draft, and never by hard-coded id. Every review round of a slide type with it runs the same-origin security audit and is rejected on any forbidden pattern (`eval`, `new Function`, string timers, `parent` / `top` / `opener` access outside the SDK, `document.cookie`, credentialed requests, undeclared scripts or iframes, service workers, obfuscated code, `postMessage` listeners without an origin check). `youtube-quiz` and `quiz-battle` are the first two. Section 5 updated. | Dave |
 | 1.27 | 8 December 2026 | Answers are each participant's own (SLPL-4113, Tony). An answer is one participant's own response, written only by that participant from the audience app (the Audience view or the Self-paced View) under their own participant id; no participant id is reserved for the host, and an answer under a made-up id such as `host` or `host-<bucket>` breaks the rule. Two exceptions, both from the presenter canvas for a real participant: a host rescore of that player's existing answer under their real participant id, and bonus results. Slide state (host game state, phases, shared boards, counters, heartbeats, presence) goes on the live relay (session state from the canvas; participant state, presence or host inbox from a phone) or the presenter-written slide config, never on answers. The calls and fields now live only in the SDK documentation's "Who writes an answer", which section 5 links instead of repeating them. Part of SDK compliance: the fleet QA check tests it on every submit and resubmit, and a slide type that breaks it is held from going live. Slide types already live that break it keep running, are not unpublished and are brought into line on their next update; the server will refuse such writes once it enforces participant tokens on answers (no date set). Also settled the three Self-paced View replay decisions by what has shipped and dropped their *Pending* notes: each replay is its own attempt stored apart from the live session (presentation version 0, labelled with the attempt); the leaderboard counts the highest-scoring attempt, or the latest when the presentation is set to; the report export lists every attempt (how PDF export shows them stays open); there is no replay cap. Section 2 now says live and self-paced answers share storage only within a self-paced presentation, and a replay's answers are read through the SDK. Sections 2 and 5 updated. | Dave |
 | 1.28 | 8 December 2026 | Same scoring live and self-paced (SLPL-4266, Tony). A slide type scores the same way in a live presentation and in self-paced play (a self-paced presentation, Retake, an assignment or a course): the same answers give the same points, verdict (`CORRECT`, `WRONG`, partially correct or ungraded) and streak outcome. An outcome is a host-posted bonus in both modes or a graded answer in both; no speed bonus, point cap, point default, time limit or late cut-off in one mode only; points, verdict and streak never branch on the presenter round (`roundToken`, round state), `audiencePacing`, the attempt id or presentation version 0. The fleet QA check compares a live and a self-paced answer on every submit and resubmit, and a difference is a broken function (not passed). Slide types already live that break it keep running and are fixed through their own fix task or on their next update. Only three differences are allowed: the clock starts per learner self-paced (never 0, not restarted by a reload); the host can close a live round; and rules that depend on other participants (team scoring, one participant's action moving another's points, the round closing for everyone when one participant finishes it) apply only in live play, where the host settles points moved by others once at the end of the round, while self-paced scores the participant's own answers and every answer is still graded at submit in both modes (Tony, A4). Section 5 updated. | Dave |
+| 1.29 | 9 December 2026 | Every slide type developer must have a public AhaSlides Profile page (SLPL-4537, Dave). Public means name, headline and short bio filled and visibility Everyone (listed in the Library and searchable); "Anyone with the link" and "Only me" do not count. Slide Lab refuses Submit for review until the owning account has one, linking to Presenter app > Profile > Public profile. Approving a slide type adds a developer role to that profile, which puts the page live, with no separate profile review. Publish checks again: a profile hidden or removed since blocks publishing and updates. Developers with slide types already live get 30 days from when this version is signed off; after that their updates are refused, but live slide types stay up and are never unpublished for this. Slide types AhaSlides builds sit under one AhaSlides team profile. The Library slide type page and the slide picker show `By <developer name>` linking to the profile. Takes effect when this version is signed off. Sections 3 and 4 updated. | Pending - Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
