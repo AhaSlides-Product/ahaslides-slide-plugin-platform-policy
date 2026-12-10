@@ -1,9 +1,9 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.29
+- **Version:** 1.30
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
-- **Last updated:** 9 December 2026
+- **Last updated:** 10 December 2026
 - **Sole approver of changes:** Dave
 
 > This is the canonical, agent-readable source of the policy. The human-readable,
@@ -31,7 +31,9 @@ Every submission is more than the implementation. It must include:
 - **Preview GIF**: showing it in action.
 - **Format**: one or two, chosen from: Quiz, Game, Audience input, Content. A slide type can belong
  to two formats; picking both lists it in each matching format's section of the presenter's picker.
- At most 2 Formats (section 7.5).
+ At most 2 Formats (section 7.5). A slide type with the **Quiz** Format must have Leaderboard
+ points Yes and award points by default (section 5, "Quiz slide types award leaderboard points"); a
+ slide type with both Quiz and Game is still a Quiz. Game, Audience input and Content carry no such rule.
 - **Purpose**: one to three, chosen from: Icebreaker, Knowledge check, Opinions & feedback,
  Brainstorm & collaborate, Decision making, Fun & energiser, Team building, Reflection & wellbeing,
  Present content, Random pick (lucky draws, raffles, random teams or mission assignment).
@@ -46,7 +48,8 @@ Every submission is more than the implementation. It must include:
  presentation's leaderboard (as Pick answer does)? A game that keeps its own internal score but does
  not add it to the leaderboard is No. Yes is recorded as the `Scored` search keyword or the
  `enableLeaderboardScoring` opt-in (section 5). What the slide
- type scores must match it (section 5, "Scoring matches Leaderboard points").
+ type scores must match it (section 5, "Scoring matches Leaderboard points"). A Quiz-format slide
+ type must be Yes; for every other Format, Yes or No is the developer's choice.
 - **Season** (*optional*): at most one, chosen from the platform's season calendar: Halloween,
   Christmas, Lunar New Year, Valentine's Day, Easter. Calendar events only, never hemisphere seasons
   such as summer or winter. Leave it empty unless the slide type is built for that event. See section 7.5.
@@ -214,6 +217,11 @@ well as the views that already exist.
 - **The fleet copy check** (section 7.7). It applies the marketing standard (section 7).
 - **The scoring check**: Slide Lab runs the slide type's answer handler on a sample answer and checks
  that the result matches its Leaderboard points field (section 5, "Scoring matches Leaderboard points").
+- **The Quiz points rule**: Slide Lab refuses a submit or resubmit of a slide type with the Quiz Format
+ whose Leaderboard points field is No, naming the rule. The fleet QA check also
+ adds a fresh slide of the type with default settings and answers it correctly: if that answer awards
+ no leaderboard points, it is a broken function and the submission is not passed (section 5, "Quiz
+ slide types award leaderboard points").
 
 The fleet also applies the UI / UX standard (section 6) in these checks, as advice, and it is the
 fleet's job to make sure every standard is met before a slide type goes live.
@@ -338,6 +346,7 @@ A slide type **must**:
 
 - Handle **edge cases** gracefully.
 - **Score only as its Leaderboard points field says** (below).
+- **Award leaderboard points by default when its Format is Quiz** (below).
 - **Score the same way live and self-paced** (below).
 - Use **same-origin frames** only with approval, and never run malicious code in them (below).
 
@@ -362,6 +371,30 @@ type's answer handler on sample answers and compares the result with the field. 
 points No slide type that scores is a broken function: the submission is not passed, with the answer path and the result it returned. A Yes slide
 type that no sample answer scores is flagged in the check's notes, because the sample cannot know
 every slide type's correct answer.
+
+### Quiz slide types award leaderboard points
+
+A slide type that calls itself a Quiz must reward the presentation's leaderboard, so users who pick a
+quiz get the points they expect. This applies to every slide type with the **Quiz** Format (section 2),
+including one that is both Quiz and Game. It does not apply to Game, Audience input or Content slide
+types without Quiz.
+
+- **Leaderboard points is Yes.** A Quiz-format slide type with Leaderboard points No is refused at
+ submit and resubmit (section 4).
+- **Points by default.** A fresh slide of the type, added with its default settings, awards **more
+ than 0 points** to the presentation's leaderboard for a correct answer, in every answer path.
+- **The presenter may change it.** The developer may offer presenter settings that change the points,
+ or set them to 0 for that slide. The default is never 0, and no default setting turns scoring off.
+
+**How it is checked.** On every submit and resubmit, the fleet QA check adds a fresh default-settings
+slide and answers it correctly. No leaderboard points for that answer is a broken function: the
+submission is not passed, with the answer path and the result it returned. A slide type with no right
+answer to score is not a Quiz: pick Game, Audience input or Content instead.
+
+**Slide types already live that break it.** The fleet brings each one into line: either it is fixed to
+award points by default, or, when the slide type has no right answer to score, its Format changes from
+Quiz to Game. The owner is told which, and why. These slide types stay live meanwhile and are not
+unpublished for this. This rule takes effect when Dave signs off this version (1.30).
 
 ### Same scoring live and self-paced
 
@@ -707,6 +740,7 @@ approved it, and each approved change is recorded below.
 | 1.27 | 8 December 2026 | Answers are each participant's own (SLPL-4113, Tony). An answer is one participant's own response, written only by that participant from the audience app (the Audience view or the Self-paced View) under their own participant id; no participant id is reserved for the host, and an answer under a made-up id such as `host` or `host-<bucket>` breaks the rule. Two exceptions, both from the presenter canvas for a real participant: a host rescore of that player's existing answer under their real participant id, and bonus results. Slide state (host game state, phases, shared boards, counters, heartbeats, presence) goes on the live relay (session state from the canvas; participant state, presence or host inbox from a phone) or the presenter-written slide config, never on answers. The calls and fields now live only in the SDK documentation's "Who writes an answer", which section 5 links instead of repeating them. Part of SDK compliance: the fleet QA check tests it on every submit and resubmit, and a slide type that breaks it is held from going live. Slide types already live that break it keep running, are not unpublished and are brought into line on their next update; the server will refuse such writes once it enforces participant tokens on answers (no date set). Also settled the three Self-paced View replay decisions by what has shipped and dropped their *Pending* notes: each replay is its own attempt stored apart from the live session (presentation version 0, labelled with the attempt); the leaderboard counts the highest-scoring attempt, or the latest when the presentation is set to; the report export lists every attempt (how PDF export shows them stays open); there is no replay cap. Section 2 now says live and self-paced answers share storage only within a self-paced presentation, and a replay's answers are read through the SDK. Sections 2 and 5 updated. | Dave |
 | 1.28 | 8 December 2026 | Same scoring live and self-paced (SLPL-4266, Tony). A slide type scores the same way in a live presentation and in self-paced play (a self-paced presentation, Retake, an assignment or a course): the same answers give the same points, verdict (`CORRECT`, `WRONG`, partially correct or ungraded) and streak outcome. An outcome is a host-posted bonus in both modes or a graded answer in both; no speed bonus, point cap, point default, time limit or late cut-off in one mode only; points, verdict and streak never branch on the presenter round (`roundToken`, round state), `audiencePacing`, the attempt id or presentation version 0. The fleet QA check compares a live and a self-paced answer on every submit and resubmit, and a difference is a broken function (not passed). Slide types already live that break it keep running and are fixed through their own fix task or on their next update. Only three differences are allowed: the clock starts per learner self-paced (never 0, not restarted by a reload); the host can close a live round; and rules that depend on other participants (team scoring, one participant's action moving another's points, the round closing for everyone when one participant finishes it) apply only in live play, where the host settles points moved by others once at the end of the round, while self-paced scores the participant's own answers and every answer is still graded at submit in both modes (Tony, A4). Section 5 updated. | Dave |
 | 1.29 | 9 December 2026 | Every slide type developer must have a public AhaSlides Profile page (SLPL-4537, Dave). Public means name, headline and short bio filled and visibility Everyone (listed in the Library and searchable); "Anyone with the link" and "Only me" do not count. Slide Lab refuses Submit for review until the owning account has one, linking to Presenter app > Profile > Public profile. Approving a slide type adds a developer role to that profile, which puts the page live, with no separate profile review. Publish checks again: a profile hidden or removed since blocks publishing and updates. Developers with slide types already live get 30 days from when this version is signed off; after that their updates are refused, but live slide types stay up and are never unpublished for this. Slide types AhaSlides builds sit under one AhaSlides team profile. The Library slide type page and the slide picker show `By <developer name>` linking to the profile. Takes effect when this version is signed off. Sections 3 and 4 updated. | Dave |
+| 1.30 | 10 December 2026 | Quiz slide types award leaderboard points (SLPL-4632, Dave). A slide type with the Quiz Format, including one that is both Quiz and Game, must have Leaderboard points Yes, and a fresh slide with default settings must award more than 0 leaderboard points for a correct answer. The developer may offer presenter settings to change the points or set them to 0, but the default is never 0. Game, Audience input and Content slide types are unaffected. Slide Lab refuses a submit or resubmit of a Quiz-format slide type whose Leaderboard points is No; the fleet QA check tests that a fresh default-settings slide awards points, and failing it is a broken function (not passed). A slide type with no right answer to score is not a Quiz. Slide types already live that break it are brought into line by the fleet (fixed to award points by default, or their Format changed to Game when they have no right answer to score), with the owner told; they are not unpublished meanwhile. Takes effect when this version is signed off. Sections 2, 4 and 5 updated. | Pending - Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
