@@ -1,7 +1,7 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.30
+- **Version:** 1.31
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
 - **Last updated:** 10 December 2026
 - **Sole approver of changes:** Dave
@@ -202,7 +202,8 @@ is signed off.
 
 There is **no human QA or UI / UX review** of a submission, with one exception: a Gen 4 slide type
 that migrates an earlier-generation one (see below). The same process applies to **new slide
-types and to changes** to an existing one. Adding a Self-paced View to a slide type that is already
+types and to changes** to an existing one, and both are published automatically once approved (see
+"Publishing: automatic once approved"). Adding a Self-paced View to a slide type that is already
 live is a change: it goes through the same fleet checks, which test the new view (sections 5 and 6) as
 well as the views that already exist.
 
@@ -228,12 +229,13 @@ fleet's job to make sure every standard is met before a slide type goes live.
 
 **The answer is one of:**
 
-- **Pass**: approved. An **upload bundle** goes live automatically (the bundle and its hosted page).
- A **first-party (reference)** slide type goes live via its repo PR merge.
+- **Pass**: approved. The slide type is published automatically, its **first version** and every
+ **later update** alike (see "Publishing: automatic once approved"). A **first-party (reference)**
+ slide type goes live via its repo PR merge.
 - **Not passed**: always with comments naming the **broken function** (or, for the copy check, the
  failing rule and its subsection, section 7.7), **why** it fails and **what to change**. Fix it and resubmit.
-- **Held**: nothing for you to fix; a fleet-owned guarantee (section 5) fails. The slide type goes
- live once the fleet makes it work, and it is never charged to you as not passed.
+- **Held**: nothing for you to fix; a fleet-owned guarantee (section 5) fails. The slide type is
+ approved once the fleet makes it work, and it is never charged to you as not passed.
 
 - **Fixes are yours to make.** The fleet will not fix the issues for you. The one exception is
  marketing copy: the fleet fixes any copy that fails section 7 itself where it can, and notes the
@@ -246,6 +248,18 @@ fleet's job to make sure every standard is met before a slide type goes live.
 - **Track your submission.** Check your submission's status and the fleet's feedback any time in the
  developer portal at `staging-slides-marketplace.ahaslides.io/developer`.
 
+### Publishing: automatic once approved
+
+- **Every version is published automatically.** Once approved, a new slide type's first version and
+ every later update of a live slide type are published (the bundle and its hosted page). No one needs
+ to press Publish.
+- **The live version keeps serving** until the update is published.
+- **Publish checks still apply.** Automatic publishing runs the same checks as a manual publish. If one
+ fails, nothing is published and the approved version waits for a QA reviewer to publish it; the
+ reason shows in the developer portal.
+- **Not published automatically:** a slide type that is taken down or unpublished, or an update of
+ one. These wait for a QA reviewer, and republishing stays with a person.
+
 ### When the fleet QA check runs, and what it can reject
 
 - **Only on a submit or resubmit.** The fleet QA check runs when a slide type is submitted or
@@ -253,7 +267,7 @@ fleet's job to make sure every standard is met before a slide type goes live.
  Slack or anywhere else, never starts a QA check.
 - **Only a broken function rejects.** A submission is not passed only when something does not work:
  an edge case that breaks it, or a control that cannot be reached or operated by keyboard. A failing
- fleet-owned guarantee (section 5) also holds go-live until the fleet makes it work, but it is never
+ fleet-owned guarantee (section 5) also holds approval and publishing until the fleet makes it work, but it is never
  charged to you as a not-passed result. Design-system, layout, style and taste findings
  (section 6) are **advice**: they are written in the check's notes for you to consider, and never
  reject a submission on their own.
@@ -281,7 +295,7 @@ UI / UX standard (section 6) still describe what the human checks.
 When a new slide type is first published, or on approval if it has no publish step, AhaSlides
 **automatically creates sample presentations** until it has **5**, each showing a **different use
 case**, and saves them as the slide type's samples. You do not need to make them. Samples **do not hold
-go-live**: an approved slide type goes live without waiting for them.
+publishing**: an approved slide type is published without waiting for them.
 
 - Each sample is a real AhaSlides presentation that uses the slide type.
 - Each of the 5 samples shows a genuinely different way of using the slide type, not a variation on
@@ -746,6 +760,7 @@ approved it, and each approved change is recorded below.
 | 1.28 | 8 December 2026 | Same scoring live and self-paced (SLPL-4266, Tony). A slide type scores the same way in a live presentation and in self-paced play (a self-paced presentation, Retake, an assignment or a course): the same answers give the same points, verdict (`CORRECT`, `WRONG`, partially correct or ungraded) and streak outcome. An outcome is a host-posted bonus in both modes or a graded answer in both; no speed bonus, point cap, point default, time limit or late cut-off in one mode only; points, verdict and streak never branch on the presenter round (`roundToken`, round state), `audiencePacing`, the attempt id or presentation version 0. The fleet QA check compares a live and a self-paced answer on every submit and resubmit, and a difference is a broken function (not passed). Slide types already live that break it keep running and are fixed through their own fix task or on their next update. Only three differences are allowed: the clock starts per learner self-paced (never 0, not restarted by a reload); the host can close a live round; and rules that depend on other participants (team scoring, one participant's action moving another's points, the round closing for everyone when one participant finishes it) apply only in live play, where the host settles points moved by others once at the end of the round, while self-paced scores the participant's own answers and every answer is still graded at submit in both modes (Tony, A4). Section 5 updated. | Dave |
 | 1.29 | 9 December 2026 | Every slide type developer must have a public AhaSlides Profile page (SLPL-4537, Dave). Public means name, headline and short bio filled and visibility Everyone (listed in the Library and searchable); "Anyone with the link" and "Only me" do not count. Slide Lab refuses Submit for review until the owning account has one, linking to Presenter app > Profile > Public profile. Approving a slide type adds a developer role to that profile, which puts the page live, with no separate profile review. Publish checks again: a profile hidden or removed since blocks publishing and updates. Developers with slide types already live get 30 days from when this version is signed off; after that their updates are refused, but live slide types stay up and are never unpublished for this. Slide types AhaSlides builds sit under one AhaSlides team profile. The Library slide type page and the slide picker show `By <developer name>` linking to the profile. Takes effect when this version is signed off. Sections 3 and 4 updated. | Dave |
 | 1.30 | 10 December 2026 | Quiz slide types award leaderboard points (SLPL-4632, Dave). A slide type with the Quiz Format, including one that is both Quiz and Game, must have Leaderboard points Yes, and a fresh slide with default settings must award more than 0 leaderboard points for a correct answer. The developer may offer presenter settings to change the points or set them to 0, but the default is never 0. Game, Audience input and Content slide types are unaffected. Slide Lab refuses a submit or resubmit of a Quiz-format slide type whose Leaderboard points is No; the fleet QA check tests that a fresh default-settings slide awards points, and failing it is a broken function (not passed). A slide type with no right answer to score is not a Quiz. Slide types already live that break it are brought into line by the fleet (fixed to award points by default, or their Format changed to Game when they have no right answer to score), with the owner told; they are not unpublished meanwhile, and this is the second exception to "Fixes are yours to make". The Quiz points test runs on every round, even on files unchanged since the last one. Takes effect when this version is signed off. Sections 2, 4 and 5 updated. | Dave |
+| 1.31 | 10 December 2026 | Publishing is automatic once approved (SLPL-2099, Amber). Once the fleet QA check and copy check approve a slide type, its first version and every later update of a live slide type are published automatically, with no one pressing Publish; the live version keeps serving until the update is published. Automatic publishing runs the same publish checks as a manual publish; if one fails, nothing is published and the approved version waits for a QA reviewer. A slide type that is taken down or unpublished, or an update of one, is never published automatically, and republishing stays with a person. Replaces "an upload bundle goes live automatically" and the human-only publishing rule (slide-type-creator #2802). Matching code: slide-type-creator PRs #2891 and #2915 (`AUTO_PUBLISH_FIRST_VERSION`, `AUTO_PUBLISH_UPDATES`). Section 4 updated. | Pending - Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
