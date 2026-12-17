@@ -172,7 +172,8 @@ There are three outcomes:
 - **Held for a person.** There is nothing for the producer to fix.
 
 A standard may add checks. It may also name a specific, listed exception where a person checks. For
-slide types, that is a Gen 4 migration.
+slide types there are two: a Gen 4 migration, and a change to an AhaSlides Official slide type, which
+the Core team approves before it goes live.
 
 ## 8. Reports, take-down, strikes and appeals
 
