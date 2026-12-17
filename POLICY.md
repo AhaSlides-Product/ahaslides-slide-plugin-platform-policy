@@ -1,9 +1,9 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.30
+- **Version:** 1.31
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
-- **Last updated:** 10 December 2026
+- **Last updated:** 17 December 2026
 - **Sole approver of changes:** Dave
 
 > This is the canonical, agent-readable source of the policy. The human-readable,
@@ -238,7 +238,9 @@ fleet's job to make sure every standard is met before a slide type goes live.
 - **Fixes are yours to make.** The fleet will not fix the issues for you. The one exception is
  marketing copy: the fleet fixes any copy that fails section 7 itself where it can, and notes the
  change (section 7.7). The other is a live Quiz slide type that breaks "Quiz slide types award
- leaderboard points" (section 5): the fleet brings it into line itself and tells the owner.
+ leaderboard points" (section 5): the fleet brings it into line itself and tells the owner. The third is a
+ fleet migration (below): the fleet brings live slide types into line with a signed-off migration, as a new
+ version that goes through the normal fleet QA check, and tells the owner.
 - **A rejection never triggers changes nobody asked for.** A not-passed result goes back to you with
  its notes and nothing else happens: no agent edits, rebuilds or resubmits your slide type in response
  unless you ask it to. The fleet-owned guarantees (section 5) are the one exception: making those work
@@ -262,12 +264,46 @@ fleet's job to make sure every standard is met before a slide type goes live.
  cannot be rejected for something the earlier round did not raise; a new finding there is advice.
  The Quiz points test (section 5, "Quiz slide types award leaderboard points") is the exception: it
  runs on every round, and a Quiz-format slide type that awards no points by default is not passed even
- when its files are unchanged.
+ when its files are unchanged. A fleet migration's own check (below) overrides this rule too, but only for
+ that check: it tests the files the migration changed, and anything else it finds in an unchanged file stays advice.
 - **A suspected platform bug is re-tested without the slide type first.** When a failure might come
  from AhaSlides itself (the host app, the report view, the SDK or the test set-up) rather than the
  slide type, the fleet reproduces it without the slide type, for example with a native slide type in
  the same place. If it happens there too, it is a platform bug: it goes to the platform owners and is
  never charged to the developer.
+
+### Fleet migrations
+
+AhaSlides may bring **live slide types, including other developers'**, into line with a **signed-off
+migration**: a policy or platform change that is listed in the platform repo
+(`project-slide-platform-agents`, folder `migrations/`) with an id, a title, a one-sentence reason and
+the policy version that requires it, if any. It exists so a rule or platform change reaches every live
+slide type without waiting for each developer to edit theirs.
+
+- **A new version, through the normal check.** A migration is written to the slide type's draft and
+ submitted as a **new version** with change notes "Fleet migration <id>: <title> and why". It goes through
+ the same fleet QA check as any resubmission. If the new version passes, it goes live as usual; if it
+ fails, the **previous version stays live** and the migration is not applied to the live slide type.
+- **Only a Slide Lab admin starts it.** A Slide Lab admin reviews the change for each slide type and
+ presses Apply, in small batches. Nothing is applied by the fleet on its own, and the fleet holds no
+ power over a developer's slide type beyond what the admin applies.
+- **Explained in plain words.** Every migration is explained to the developer as if they do not know our
+ system: what changed in their slide type, why, whether they need to do anything (usually nothing), and how
+ to undo it. This shows in their version history, in the notice they get (Slack DM and a reply in the
+ original submission thread) and in a "Platform updates" list on their slide type page. It never leads with
+ an internal id or a file path.
+- **Undo is the normal rollback.** A migration lands as an ordinary new version, so undoing it is the
+ normal Slide Lab rollback to the previous version, the same as for any version.
+- **A draft with unsubmitted changes is not skipped; the migration waits.** The slide type is not touched
+ now, nothing of the developer's is overwritten, and the owner is told it is waiting. The migration is
+ applied right after that draft is next published, worked out again from the files then published.
+- **Each slide type keeps a record** of which migrations it already meets (met, applied, waiting, failed or
+ not applicable). The developer can see it, and a slide type that meets a migration is not changed again.
+- **A third exception, and one override.** A fleet migration is the third exception to "Fixes are
+ yours to make" (section 4). It overrides "Unchanged files cannot gain new rejections" only for the
+ migration's own check: the new version is checked on the files the migration changed and on whatever the
+ migration's rule needs, and a finding in any other unchanged file is advice. The migration never changes
+ a slide type's name, listing copy, settings fields or behaviour beyond what its rule requires.
 
 ### A Gen 4 slide type that migrates an earlier one: human check
 
@@ -746,6 +782,7 @@ approved it, and each approved change is recorded below.
 | 1.28 | 8 December 2026 | Same scoring live and self-paced (SLPL-4266, Tony). A slide type scores the same way in a live presentation and in self-paced play (a self-paced presentation, Retake, an assignment or a course): the same answers give the same points, verdict (`CORRECT`, `WRONG`, partially correct or ungraded) and streak outcome. An outcome is a host-posted bonus in both modes or a graded answer in both; no speed bonus, point cap, point default, time limit or late cut-off in one mode only; points, verdict and streak never branch on the presenter round (`roundToken`, round state), `audiencePacing`, the attempt id or presentation version 0. The fleet QA check compares a live and a self-paced answer on every submit and resubmit, and a difference is a broken function (not passed). Slide types already live that break it keep running and are fixed through their own fix task or on their next update. Only three differences are allowed: the clock starts per learner self-paced (never 0, not restarted by a reload); the host can close a live round; and rules that depend on other participants (team scoring, one participant's action moving another's points, the round closing for everyone when one participant finishes it) apply only in live play, where the host settles points moved by others once at the end of the round, while self-paced scores the participant's own answers and every answer is still graded at submit in both modes (Tony, A4). Section 5 updated. | Dave |
 | 1.29 | 9 December 2026 | Every slide type developer must have a public AhaSlides Profile page (SLPL-4537, Dave). Public means name, headline and short bio filled and visibility Everyone (listed in the Library and searchable); "Anyone with the link" and "Only me" do not count. Slide Lab refuses Submit for review until the owning account has one, linking to Presenter app > Profile > Public profile. Approving a slide type adds a developer role to that profile, which puts the page live, with no separate profile review. Publish checks again: a profile hidden or removed since blocks publishing and updates. Developers with slide types already live get 30 days from when this version is signed off; after that their updates are refused, but live slide types stay up and are never unpublished for this. Slide types AhaSlides builds sit under one AhaSlides team profile. The Library slide type page and the slide picker show `By <developer name>` linking to the profile. Takes effect when this version is signed off. Sections 3 and 4 updated. | Dave |
 | 1.30 | 10 December 2026 | Quiz slide types award leaderboard points (SLPL-4632, Dave). A slide type with the Quiz Format, including one that is both Quiz and Game, must have Leaderboard points Yes, and a fresh slide with default settings must award more than 0 leaderboard points for a correct answer. The developer may offer presenter settings to change the points or set them to 0, but the default is never 0. Game, Audience input and Content slide types are unaffected. Slide Lab refuses a submit or resubmit of a Quiz-format slide type whose Leaderboard points is No; the fleet QA check tests that a fresh default-settings slide awards points, and failing it is a broken function (not passed). A slide type with no right answer to score is not a Quiz. Slide types already live that break it are brought into line by the fleet (fixed to award points by default, or their Format changed to Game when they have no right answer to score), with the owner told; they are not unpublished meanwhile, and this is the second exception to "Fixes are yours to make". The Quiz points test runs on every round, even on files unchanged since the last one. Takes effect when this version is signed off. Sections 2, 4 and 5 updated. | Dave |
+| 1.31 | 17 December 2026 | Fleet migrations (SLPV-533, Tony). AhaSlides may bring live slide types, including other developers', into line with a signed-off migration (a policy or platform change listed in the platform repo). It is written as a new version that goes through the normal fleet QA check: a failing version leaves the previous one live. Only a Slide Lab admin starts it. It is explained to the developer in plain words (what changed, why, whether they need to do anything, how to undo it) in their version history, the notice and a "Platform updates" list on their slide type page. Undo is the normal Slide Lab rollback. A slide type whose draft has changes not yet submitted is not skipped: the migration waits and is applied right after that draft is next published, and the owner is told. Each slide type keeps a record, visible to its developer, of which migrations it already meets. It is the third exception to "Fixes are yours to make" and overrides "Unchanged files cannot gain new rejections" only for the migration's own check. Section 4 updated. | Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
