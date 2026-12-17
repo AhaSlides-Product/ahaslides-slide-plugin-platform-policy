@@ -43,8 +43,10 @@ Each kind of content has a **standard** under the core:
 - **What counts as public**: a Profile on the account that owns the content, with its **name**,
   **headline** and **short bio** filled, and its visibility set to **Everyone**. "Anyone with the
   link" and "Only me" do not count.
-- **Checked at publish**: publishing checks the Profile. If it is missing, you are asked to create
-  it at that moment. Each standard says where.
+- **Checked before content goes public**: each standard says when (at submit, at publish, or both).
+  If the Profile is missing, you are asked to create it at that moment. Each standard says where.
+- **Transition**: a standard may give producers already live a dated grace period. Nothing already
+  live is unpublished for a new Profile rule.
 - **No separate review**: no one reviews a Profile on its own. Passing the first publish check, or a
   slide type approval, makes the page live.
 - **Content AhaSlides owns**: it sits under the one **AhaSlides team profile**, which meets the same
@@ -64,14 +66,12 @@ There is one ladder. The label shows next to the producer's name, and looks the 
 
 ### AhaSlides Official
 
-Content AhaSlides owns and stands behind, published under the AhaSlides team profile. For slide
-types today that means: submitted by a Core team developer, and native slide types. Staff who
-publish under their own name are Verified, not Official.
+Content AhaSlides owns and stands behind. Each standard says how an item is identified as Official
+(for slide types: who submitted it). The label is shown per item, next to the producer's name.
 
 ### Verified
 
-A producer AhaSlides has invited or approved. Every current slide type developer is Verified. A
-library author that staff have verified is Verified.
+A producer AhaSlides has invited or approved. Each standard says who that covers today.
 
 There is also an automatic route. A Community producer becomes Verified when they have **3 or more
 items that have cleared Beta** and **no upheld report in the last 90 days**.
@@ -81,11 +81,10 @@ items that have cleared Beta** and **no upheld report in the last 90 days**.
 Everyone else. Community producers have these limits:
 
 - At most **3 public items a day**.
-- No links or contact details until their first item has been live **7 days** with no upheld report.
+- No links or contact details in the body or Profile until their first item has been live **7 days**
+  with no upheld report. Listing copy never carries links or contact details (6.2).
 - Nothing published in the **first hour** after sign-up.
 - Any paid plan lifts these limits.
-
-When third-party slide developers are admitted, they start as Community.
 
 ## 5. Beta
 
@@ -103,14 +102,17 @@ recomputed automatically.
 Each standard says only two things: what counts as a **user**, and what counts as a **positive
 rating**.
 
+What today's standards say (summary):
+
 | Kind | A user is | A positive rating is |
 | --- | --- | --- |
-| Slide types | A host | Thumbs up |
+| Slide types | A host (usage rate = hosting rate) | Thumbs up |
 | Games | A player | Thumbs up, or 4 or 5 stars |
 | Courses | An enrolled learner | Thumbs up, or 4 or 5 stars |
 | Articles | A reader | Thumbs up, or 4 or 5 stars |
 
-Each standard's owners may force Beta on or off for any item. Official content is never Beta.
+Each standard's owners may force Beta on or off for any item that is not Official. Official content
+is never Beta.
 
 ## 6. Content rules for everyone
 
@@ -126,7 +128,7 @@ Each standard's owners may force Beta on or off for any item. Official content i
 - Content that endangers children.
 - Dangerous health or financial misinformation.
 - Impersonation.
-- Other people's copyrighted material.
+- Other people's copyrighted material. You must hold the legal rights to every media asset you use.
 - Other people's personal data.
 
 The Terms already bar violent, pornographic, racist, xenophobic and defamatory content.
@@ -139,8 +141,8 @@ This covers the name or title, the subheading, the description or summary, and t
 visuals.
 
 - **Ethical.** No violence, sexual or offensive language, racism or swear words, including slang and puns.
-- **No other brands.** No product or company names, unless the content genuinely works with that
-  platform. Spell it exactly as the brand does.
+- **No other brands.** No product or company names, unless the word is also an everyday one, or the
+  content genuinely works with that platform (spelt exactly as the brand does).
 - **No implied endorsement.** The copy must not suggest another company made or approved it. It
   must not suggest AhaSlides made it, if it did not.
 - **Clear English.** Natural English that a non-native speaker understands.
@@ -150,30 +152,33 @@ visuals.
   unsuitable for under-13s.
 - **No links or contact details.** No URLs, email addresses or social media handles.
 - **No promo or ranking words.** No "best", "#1", "top", "new" or "ultimate".
-- **No price or plan words.** No "free", "sale" or "Pro only".
+- **No price or plan words** in the name, title or subheading. No "free", "sale" or "Pro only".
 - **Clean formatting.** No emoji, ALL CAPS or repeated symbols ("!!!", "***").
+- **Visual safety.** Nothing flashes more than 3 times a second (WCAG 2.3.1).
 
 ### 6.3 Quality
 
-Quality is a separate rule from 6.1. Content that is empty, copied or machine-spun is **not
+Quality is a separate rule from 6.1. Content that is empty, copied, or auto-generated filler with no real use is **not
 removed**. It is **never listed or promoted**.
 
 ## 7. Automatic checks
 
-- **When**: every submit or publish, and every saved edit to public content.
+- **When**: at submit or publish, and when public content is edited. Each standard says which checks
+  run at which point, and may exempt content published before a rule took effect.
 - **Before the public version changes**: the check runs first. The earlier checked version stays
   live meanwhile.
 - **What it reads**: the title, description, body, images, links and the Profile.
 
-There are three outcomes:
+There are four outcomes:
 
-- **Pass.** The content goes live.
-- **Not passed.** The producer is told the rule and what to change.
+- **Pass.** The content goes live, or is ready to go live where a standard names a release step.
+- **Passed with fixes.** Where a standard allows, AhaSlides fixes the item itself and tells the
+  producer what it changed and which rule.
+- **Not passed.** The producer is told the rule and what to change. A rejection never triggers
+  changes nobody asked for.
 - **Held for a person.** There is nothing for the producer to fix.
 
-A standard may add checks. It may also name a specific, listed exception where a person checks. For
-slide types there are two: a Gen 4 migration, and a change to an AhaSlides Official slide type, which
-the Core team approves before it goes live.
+A standard may add checks. It may also name a specific, listed exception where a person checks.
 
 ## 8. Reports, take-down, strikes and appeals
 
@@ -184,11 +189,17 @@ the Core team approves before it goes live.
   else is acted on within **72 hours**.
 - **3 reports** from different signed-in users with accounts older than 7 days hide the item until a
   person looks.
+- Each standard's owners act on reports for their kind. The owner for profiles, comments and cases
+  across kinds is to come.
 
 ### Take-down
 
 Each standard names its owners. The owners may take down or change any item at any time. The
 producer is always told why.
+
+Hidden or removed means taken off listings, search and pickers. Copies already in people's
+presentations or courses keep working, unless the content itself is harmful (6.1), in which case it
+is removed everywhere.
 
 ### Strikes
 
@@ -198,16 +209,20 @@ producer is always told why.
 | 2nd within 90 days | No publishing for 30 days. |
 | 3rd, or any scam, phishing or child safety case | The account is suspended and all public content is removed. |
 
-Strikes follow the producer across every kind of content.
+Strikes follow the producer across every kind of content. "Removed" follows the take-down rule above.
 
 ### Appeals
 
+- Appeals cover upheld reports, take-downs and strikes. A check result is not appealed: fix the item
+  and resubmit.
 - Appeal within **14 days**.
 - A different person decides it.
+- Each standard's owners handle appeals for their kind. The owner for profiles, comments and cases
+  across kinds is to come.
 
 ### Copyright
 
-Copyright takedown requests go to a fixed address and form.
+Copyright takedown requests go to a fixed address and form. The address and form are to come.
 
 ## 9. Notifications
 
@@ -230,21 +245,62 @@ channels.
 ## 11. Applying the core to today's standards (follow-up)
 
 This section is a to-do list. It changes nothing until Dave approves the core. Then each standard is
-updated so there are no disagreements.
+updated so there are no disagreements. Items marked "proposal" change a rule or add one, and need
+Dave's approval one by one.
 
 ### Slide types (`POLICY.md`)
 
-- Move the profile rule, the labels principle, the Beta rule, take-down, notifications and section
-  7.1 into the core, and leave pointers in their place.
-- New for slide developers: the Report link, strikes and appeals.
-- No change in meaning for any current developer. All are Verified or Official today.
+Moves, with pointers left in place:
+
+- Move the labels principle, the Beta rule, take-down and notifications into the core, and leave
+  pointers. Beta wording: POLICY says "hosting rate", the core says "usage rate"; the slide row keeps
+  "A host (usage rate = hosting rate)". Lan, Lily, Amber and Trent, who force Beta today, become the
+  standard's owners.
+- Section 7.1 is not a straight move. It keeps its slide-only lines (Related to how it works, Unique,
+  Capitalisation, consistent spelling, the "AI/live/unlimited" examples, Casino/Slot Machine/Bet).
+  Move only the shared rules, and reconcile the brands exception and the price and plan words
+  (name, title and subheading only) first. 7.1 says copied slide types do not pass; that is stricter
+  than 6.3 and stays.
+- Profile: the submit-time check and the 30-day grace for developers already live stay in POLICY.
+- Labels: the core says "each standard says how an item is identified". POLICY 4 keeps "submitted by
+  Lan, Amber or Lily; the badge follows who submitted, not the developer name it shows".
+- Add pointers from POLICY 1 "Applies to" and from POLICY 4 "one exception" to the core, section 7.
+- 6.1 enforcement: the copy check does not test body content today. POLICY 7 says whether fleet QA or
+  the copy check enforces the 6.1 list.
+- Notifications: POLICY 4 lacks "held", strikes and appeal decisions. Add them, with the channels
+  (Slack DM, submission thread, email coming soon).
+- Refresh `index.html` and its FAQ for the core and for POLICY, with the version bump and the
+  "Pending (Dave)" rows (POLICY 8).
+
+Proposals for Dave (new for slide types, not in v1.30):
+
+- Add Dave's 30 Nov 2026 decision that changes to Official slide types need Core team approval before
+  going live as a named human check in POLICY 4, next to the Gen 4 migration check. v1.30 has not
+  caught up. (Wiki: decisions/official-slide-types-need-core-approval-nov-2026.md.)
+- Under-16 and school-student accounts have no public profile, so cannot publish publicly (Dave's
+  20 Nov library decision).
+- The earlier checked version stays live while a new one is checked, until Slide Lab's update flow
+  confirms it.
+- The Report link, strikes and appeals. The Report link needs a Slide Lab and presenter-app build
+  (Library page, picker detail, and how it relates to #project-slide-developer-feedback); owner to be
+  named.
+- Strikes on Official content: who takes the strike (the submitting Core developer, or the team) is
+  to decide.
+- Third-party slide developers start as Community, for the future third-party edition (POLICY 1).
 
 ### Library content (to come)
 
 - Staff verification of profiles goes. The publish check replaces it, as for slide types.
-- Staff content published under their own profile shows Verified, not Official.
+- Library standard rule: staff who publish under their own name are Verified, not Official. Official
+  is set per item by the standard's owners.
 - Beta adds the median usage route.
 - Listing copy follows "safe for school".
+- Indexing is library-only; the core has no indexing rule. Check the library standard against the
+  unadopted library policy v2 (Official and Verified indexed at once, others after 7 days).
+
+### Whether this changes any rule's meaning
+
+Nothing in the core changes the meaning of a slide type rule today, except the proposals above.
 
 ## 12. Approval & change history
 
@@ -253,7 +309,7 @@ approved it, and each approved change is recorded below.
 
 | Version | Date | Change | Approved by |
 | --- | --- | --- | --- |
-| 1.0 | 17 December 2026 | Initial draft of the core: profile, labels, Beta, content rules, automatic checks, reports and strikes, notifications, changing the policy. | Pending (Dave) |
+| 1.0 | 17 December 2026 | Initial draft of the core: profile, labels, Beta, content rules, automatic checks, reports, strikes and appeals, notifications, changing the policy. Changes no slide type rule except the proposals in section 11. | Pending (Dave) |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.

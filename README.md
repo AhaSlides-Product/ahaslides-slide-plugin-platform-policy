@@ -17,6 +17,7 @@ draft until Dave approves it.
 | --- | --- | --- |
 | **Agent-readable** | [`POLICY.md`](./POLICY.md) | Agents and tools — the canonical, parseable source of truth; carries the full detail. |
 | **Human-readable** | [`index.html`](./index.html) | People — a styled, web-viewable page kept **concise**: only what every slide developer must know, plus an FAQ. |
+| **Core (agent-readable)** | [`CORE.md`](./CORE.md) | Agents and tools: the shared rules for every producer, a draft until Dave approves. Its human page comes with the follow-up. |
 | **Live fields** | [`fields.html`](./fields.html) | Everyone — a page that fetches the Slide Lab catalogue on every load and lists each slide type field, its options and usage counts. Live URL: <https://ahaslides-product.github.io/ahaslides-slide-plugin-platform-policy/fields.html>. |
 
 The web-viewable version is published for humans; the latest link lives in the Confluence article
