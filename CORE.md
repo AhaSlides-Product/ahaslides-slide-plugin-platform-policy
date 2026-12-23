@@ -74,45 +74,51 @@ Content AhaSlides owns and stands behind. Each standard says how an item is iden
 A producer AhaSlides has invited or approved. Each standard says who that covers today.
 
 There is also an automatic route. A Community producer becomes Verified when they have **3 or more
-items that have cleared Beta** and **no upheld report in the last 90 days**.
+proven items** (section 5) and **no upheld report in the last 90 days**.
 
 ### Community
 
 Everyone else. Community producers have these limits:
 
-- At most **3 public items a day**.
+- At most **20 public items a day**. This is a flood ceiling, not a quota: a normal producer never
+  meets it, and nothing about it shows until someone does.
 - No links or contact details in the body or Profile until their first item has been live **7 days**
   with no upheld report. Listing copy never carries links or contact details (6.2).
 - Nothing published in the **first hour** after sign-up.
 - Any paid plan lifts these limits.
 
-## 5. Beta
+## 5. Proven content and the Beta label
 
-Beta marks content that has not yet been proven with users.
-
-Content that is not by AhaSlides Official shows **Beta** until it has **100 or more users** AND
-either:
+Content is **proven** once it has **100 or more users** AND either:
 
 - **80% or more positive ratings from at least 20 votes**, OR
 - **a usage rate at or above the median for its kind**.
 
-Beta **returns** if positive ratings fall **below 60%** (from at least 20 votes). The state is
-recomputed automatically.
+Content stops being proven if positive ratings fall **below 60%** (from at least 20 votes). The state
+is recomputed automatically. AhaSlides Official content always counts as proven.
+
+Being proven is what earns reach: it decides which items go on shelves such as Popular and Top rated,
+and it counts towards a producer becoming Verified (section 4).
+
+**Beta is a label for slide types only.** Slide types are software that can break in a live session,
+so a slide type that is not proven shows **Beta**. Games, courses and articles are content: they
+never show Beta or any other "not proven" label. Like posts on a writing platform, they earn reach
+quietly instead of carrying a warning.
 
 Each standard says only two things: what counts as a **user**, and what counts as a **positive
 rating**.
 
 What today's standards say (summary):
 
-| Kind | A user is | A positive rating is |
-| --- | --- | --- |
-| Slide types | A host (usage rate = hosting rate) | Thumbs up |
-| Games | A player | Thumbs up, or 4 or 5 stars |
-| Courses | An enrolled learner | Thumbs up, or 4 or 5 stars |
-| Articles | A reader | Thumbs up, or 4 or 5 stars |
+| Kind | A user is | A positive rating is | Shows Beta when not proven |
+| --- | --- | --- | --- |
+| Slide types | A host (usage rate = hosting rate) | Thumbs up | Yes |
+| Games | A player | Thumbs up, or 4 or 5 stars | No |
+| Courses | An enrolled learner | Thumbs up, or 4 or 5 stars | No |
+| Articles | A reader | Thumbs up, or 4 or 5 stars | No |
 
-Each standard's owners may force Beta on or off for any item that is not Official. Official content
-is never Beta.
+Each standard's owners may mark any item that is not Official as proven or not proven by hand (for
+slide types, this forces the Beta label on or off).
 
 ## 6. Content rules for everyone
 
@@ -254,7 +260,8 @@ Moves, with pointers left in place:
 
 - Move the labels principle, the Beta rule, take-down and notifications into the core, and leave
   pointers. Beta wording: POLICY says "hosting rate", the core says "usage rate"; the slide row keeps
-  "A host (usage rate = hosting rate)". Lan, Lily, Amber and Trent, who force Beta today, become the
+  "A host (usage rate = hosting rate)". POLICY should also state that a hosting rate counts only
+  after 200 picks, as the graduation code already does. Lan, Lily, Amber and Trent, who force Beta today, become the
   standard's owners.
 - Section 7.1 is not a straight move. It keeps its slide-only lines (Related to how it works, Unique,
   Capitalisation, consistent spelling, the "AI/live/unlimited" examples, Casino/Slot Machine/Bet).
@@ -293,7 +300,8 @@ Proposals for Dave (new for slide types, not in v1.30):
 - Staff verification of profiles goes. The publish check replaces it, as for slide types.
 - Library standard rule: staff who publish under their own name are Verified, not Official. Official
   is set per item by the standard's owners.
-- Beta adds the median usage route.
+- The proven test adds the median usage route. Library items never show Beta; being proven decides
+  shelf placement and counts towards Verified.
 - Listing copy follows "safe for school".
 - Indexing is library-only; the core has no indexing rule. Check the library standard against the
   unadopted library policy v2 (Official and Verified indexed at once, others after 7 days).
@@ -310,6 +318,7 @@ approved it, and each approved change is recorded below.
 | Version | Date | Change | Approved by |
 | --- | --- | --- | --- |
 | 1.0 | 17 December 2026 | Initial draft of the core: profile, labels, Beta, content rules, automatic checks, reports, strikes and appeals, notifications, changing the policy. Changes no slide type rule except the proposals in section 11. | Pending (Dave) |
+| 1.0 | 23 December 2026 | Still a draft. Beta becomes a slide type label only: games, courses and articles earn reach through the same proven test with no label (Dave, 22 Dec). The automatic Verified route counts proven items. The Community limit of 3 public items a day becomes a flood ceiling of 20 (Dave, 22 Dec). | Pending (Dave) |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
