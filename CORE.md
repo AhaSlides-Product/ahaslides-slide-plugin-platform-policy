@@ -290,15 +290,16 @@ Moves, with pointers left in place:
 - Refresh `index.html` and its FAQ for the core and for POLICY, with the version bump and the
   "Pending (Dave)" rows (POLICY 8).
 
-Decided by Dave on 23 December 2026 (new for slide types):
+Slide type points, 23 December 2026 (new for slide types). The first three are Dave's answers; the
+last two answer his questions and are settled when he approves the policy:
 
 - **Yes:** changes to Official slide types need Core team approval before going live, as a named
   human check in POLICY 4, next to the Gen 4 migration check. This writes down Dave's 30 Nov 2026
   decision.
 - **Yes:** outside slide developers start as Community, for the future third-party edition (POLICY 1).
 - **Not covered for now:** whether the earlier version stays live while an update is checked.
-- **No separate age rule:** the Terms already require every user to be 16 or older (section 3).
-- **No Report link, strikes or appeals for slide types:** ratings, comments and the dislike rule do
+- **Suggested, no separate age rule:** the Terms already require every user to be 16 or older (section 3).
+- **Suggested, no Report link, strikes or appeals for slide types:** ratings, comments and the dislike rule do
   the job (section 8). This also settles who takes a strike on Official content: no one.
 
 ### Library content (to come)
@@ -327,7 +328,7 @@ approved it, and each approved change is recorded below.
 | --- | --- | --- | --- |
 | 1.0 | 17 December 2026 | Initial draft of the core: profile, labels, Beta, content rules, automatic checks, reports, strikes and appeals, notifications, changing the policy. Changes no slide type rule except the proposals in section 11. | Pending (Dave) |
 | 1.0 | 23 December 2026 | Still a draft. Beta becomes a slide type label only: games, courses and articles earn reach through the same proven test with no label (Dave, 22 Dec). The automatic Verified route counts proven items. The Community limit of 3 public items a day becomes a flood ceiling of 20 (Dave, 22 Dec). | Pending (Dave) |
-| 1.0 | 23 December 2026 | Still a draft. Named AhaSlides Platform Policy. Settled the slide type proposals (Dave, 23 Dec): Core team approval for Official slide types; outside developers start as Community; no age rule beyond the Terms' 16; no Report link, strikes or appeals for slide types; the old-version question left out for now. Copyright address set from the Terms. Added the fleet rule page that points every fleet session here. | Pending (Dave) |
+| 1.0 | 23 December 2026 | Still a draft. Named AhaSlides Platform Policy. Slide type proposals (23 Dec): Dave said yes to Core team approval for Official slide types and to outside developers starting as Community, and left the old-version question out for now; suggested in answer to his questions: no age rule beyond the Terms' 16; and no Report link, strikes or appeals for slide types. Copyright address set from the Terms. Added the fleet rule page that points every fleet session here. | Pending (Dave) |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
