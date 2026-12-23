@@ -1,9 +1,9 @@
-# AhaSlides Platform Policy (core)
+# AhaSlides Platform Policy
 
 - **Edition:** 1.0
 - **Version:** 1.0 draft
 - **Applies to:** Every producer on AhaSlides (slide types, library games, courses, articles, templates)
-- **Last updated:** 17 December 2026
+- **Last updated:** 23 December 2026
 - **Sole approver of changes:** Dave
 
 > This is the canonical, agent-readable source of the core. Each kind of content has its own
@@ -51,8 +51,8 @@ Each kind of content has a **standard** under the core:
   slide type approval, makes the page live.
 - **Content AhaSlides owns**: it sits under the one **AhaSlides team profile**, which meets the same
   rule. It is not an exemption.
-- **Under-16s and school students**: these accounts have no public profile, so they cannot publish
-  publicly.
+- **Minimum age**: producers follow the AhaSlides Terms, which require everyone who uses AhaSlides
+  to be 16 or older. This policy adds no age rule of its own.
 
 ## 4. Producer labels
 
@@ -197,6 +197,10 @@ A standard may add checks. It may also name a specific, listed exception where a
   person looks.
 - Each standard's owners act on reports for their kind. The owner for profiles, comments and cases
   across kinds is to come.
+- **Slide types have no Report link.** Their ratings and comments do that job: dislikes from 3
+  different people within 7 days open an issue for the developer (Slide Type Standard). Harmful or
+  illegal slide types are handled by their owners' take-down right, and copyright complaints by the
+  address below.
 
 ### Take-down
 
@@ -216,6 +220,8 @@ is removed everywhere.
 | 3rd, or any scam, phishing or child safety case | The account is suspended and all public content is removed. |
 
 Strikes follow the producer across every kind of content. "Removed" follows the take-down rule above.
+Strikes and appeals do not apply to slide types: a slide type that is taken down is handled with its
+developer as the Slide Type Standard says, and the developer is always told why.
 
 ### Appeals
 
@@ -228,7 +234,8 @@ Strikes follow the producer across every kind of content. "Removed" follows the 
 
 ### Copyright
 
-Copyright takedown requests go to a fixed address and form. The address and form are to come.
+Copyright complaints go to copyright@ahaslides.com, with the details the AhaSlides Terms ask for
+(section 13B, Copyright Complaints). Counter-notices go to the same address.
 
 ## 9. Notifications
 
@@ -247,6 +254,10 @@ channels.
 - **Dave approves every change** to the core and to every standard.
 - Each approved change adds a dated row to that document's history and bumps its version.
 - A change to the core lists the standards it affects. They are updated in the same change.
+- **Every fleet session follows it.** A fleet rule page named "AhaSlides Platform Policy" points to
+  this text, so any fleet task that publishes, checks, labels, ranks or takes down user content, or
+  changes the code or rules that do, is told to read this policy live and to name any rule a
+  proposal breaks. This repo stays the one source; the rule page only points here.
 
 ## 11. Applying the core to today's standards (follow-up)
 
@@ -279,24 +290,21 @@ Moves, with pointers left in place:
 - Refresh `index.html` and its FAQ for the core and for POLICY, with the version bump and the
   "Pending (Dave)" rows (POLICY 8).
 
-Proposals for Dave (new for slide types, not in v1.30):
+Decided by Dave on 23 December 2026 (new for slide types):
 
-- Add Dave's 30 Nov 2026 decision that changes to Official slide types need Core team approval before
-  going live as a named human check in POLICY 4, next to the Gen 4 migration check. v1.30 has not
-  caught up. (Wiki: decisions/official-slide-types-need-core-approval-nov-2026.md.)
-- Under-16 and school-student accounts have no public profile, so cannot publish publicly (Dave's
-  20 Nov library decision).
-- The earlier checked version stays live while a new one is checked, until Slide Lab's update flow
-  confirms it.
-- The Report link, strikes and appeals. The Report link needs a Slide Lab and presenter-app build
-  (Library page, picker detail, and how it relates to #project-slide-developer-feedback); owner to be
-  named.
-- Strikes on Official content: who takes the strike (the submitting Core developer, or the team) is
-  to decide.
-- Third-party slide developers start as Community, for the future third-party edition (POLICY 1).
+- **Yes:** changes to Official slide types need Core team approval before going live, as a named
+  human check in POLICY 4, next to the Gen 4 migration check. This writes down Dave's 30 Nov 2026
+  decision.
+- **Yes:** outside slide developers start as Community, for the future third-party edition (POLICY 1).
+- **Not covered for now:** whether the earlier version stays live while an update is checked.
+- **No separate age rule:** the Terms already require every user to be 16 or older (section 3).
+- **No Report link, strikes or appeals for slide types:** ratings, comments and the dislike rule do
+  the job (section 8). This also settles who takes a strike on Official content: no one.
 
 ### Library content (to come)
 
+- Dave's 20 Nov rule that under-16 and school-student accounts cannot publish gives way to the Terms'
+  minimum age of 16 (section 3).
 - Staff verification of profiles goes. The publish check replaces it, as for slide types.
 - Library standard rule: staff who publish under their own name are Verified, not Official. Official
   is set per item by the standard's owners.
@@ -319,6 +327,7 @@ approved it, and each approved change is recorded below.
 | --- | --- | --- | --- |
 | 1.0 | 17 December 2026 | Initial draft of the core: profile, labels, Beta, content rules, automatic checks, reports, strikes and appeals, notifications, changing the policy. Changes no slide type rule except the proposals in section 11. | Pending (Dave) |
 | 1.0 | 23 December 2026 | Still a draft. Beta becomes a slide type label only: games, courses and articles earn reach through the same proven test with no label (Dave, 22 Dec). The automatic Verified route counts proven items. The Community limit of 3 public items a day becomes a flood ceiling of 20 (Dave, 22 Dec). | Pending (Dave) |
+| 1.0 | 23 December 2026 | Still a draft. Named AhaSlides Platform Policy. Settled the slide type proposals (Dave, 23 Dec): Core team approval for Official slide types; outside developers start as Community; no age rule beyond the Terms' 16; no Report link, strikes or appeals for slide types; the old-version question left out for now. Copyright address set from the Terms. Added the fleet rule page that points every fleet session here. | Pending (Dave) |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.

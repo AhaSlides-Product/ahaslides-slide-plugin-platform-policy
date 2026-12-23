@@ -5,7 +5,7 @@ developers follow to build, submit, review and publish slide types.
 
 ## The core above the standards
 
-[`CORE.md`](./CORE.md) is the **AhaSlides Platform Policy (core)**: the shared rules for every producer
+[`CORE.md`](./CORE.md) is the **AhaSlides Platform Policy**: the shared rules for every producer
 on AhaSlides (profile, labels, proven content and Beta, content rules, automatic checks, reports and strikes). It sits
 above the standards. `POLICY.md` is the standard for slide types; a library content standard is to
 come. The core defines each shared term once; a standard may be stricter, never looser. It is a
