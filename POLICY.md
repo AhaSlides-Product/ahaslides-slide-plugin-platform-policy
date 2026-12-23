@@ -1,10 +1,10 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.30
+- **Version:** 1.31
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
-- **Last updated:** 10 December 2026
-- **Sole approver of changes:** Dave
+- **Last updated:** 23 December 2026
+- **Approver of changes:** Dave (Amber for "Developer ownership after go-live" in section 4)
 
 > This is the canonical, agent-readable source of the policy. The human-readable,
 > web-viewable version is generated from it. See the Approval & change history at the end.
@@ -300,6 +300,8 @@ go-live**: an approved slide type goes live without waiting for them.
 The QA standard, the UI / UX standard and the marketing standard stay published (sections 5, 6 and 7).
 **Lan, Lily, Amber and Trent keep the right to take down (unpublish) or change any slide type at any
 time** so that it meets the UI / UX, QA and Marketing standards. The developer is always told why.
+A confirmed bug left with no fix or dated plan for 10 working days flags the slide type for take-down
+(see "Developer ownership after go-live"); a standards owner decides, never an automatic rule.
 
 ### How slide types are labelled in the picker
 
@@ -326,15 +328,51 @@ The Slide Picker shows who built each slide type and whether it has proven itsel
  `By <developer name>`, linking to the developer's public Profile page (section 3, "Your public
  Profile page"). Slide types AhaSlides builds link to the AhaSlides team profile.
 
-### Feedback reaches the developer
+### Developer ownership after go-live
 
-Written feedback from users is posted straight away to `#project-slide-developer-feedback`, naming the
-slide type. The developer is tagged on a thumbs-down or an idea.
+Every live slide type has a developer who owns it. Its customers hear back from that developer, and
+its problems are fixed by them.
+
+**How feedback reaches you.** Each slide type has one thread in `#slide-developer-feedback`, and you
+are tagged once at the top. Into it go:
+
+- **Slide picker and community comments.** Answer with **Reply** on the customer's comment on the
+  community, not a new post, or the customer gets no notice.
+- **Likes and dislikes.** Untagged, nothing to do per vote. Dislikes from **3 different people within
+  7 days** open an issue for you.
+- **Requests from `#customer-requests`.** Decide yes, no or later, with a reason, within **3 working
+  days**. Starting to build it counts.
+- **Bugs from `#customer-issues` traced to your slide type.** Respond within **1 working day**, then
+  fix it within **5 working days** or post a dated plan.
+
+A clock runs only when **you personally are @-tagged** on that item. When a deadline passes, you get
+**one reminder** in your thread.
+
+**What is yours.** A bug is yours when the error and the Slide Lab preview point to your slide type,
+your own new version fixes it, or you confirm it. Otherwise it is **"likely slide, unconfirmed"**:
+you reply only, with no penalty. SDK, app and network problems are never yours. Best practice:
+announce the fix to the customer yourself, with **Reply** on their comment.
+
+**Disputes.** Disagree with a label? Reply in the thread: the clock pauses and Amber reviews it. If
+you are right, the item is relabelled and no miss is counted.
+
+**How it is scored.** Each deadline scores **on time 1, late 0.5, missed 0**, over the last 30 days,
+starting after 5 scored items.
+
+- **Below 70% on confirmed bugs, or 3 or more misses:** flagged to Amber; you may lose the right to
+  publish new slide types.
+- **A confirmed bug with no fix or plan after 10 working days:** the slide type is flagged for
+  take-down (see "Standards owners and take-down" above).
+
+Nothing happens automatically: every flag is a human decision, and you are told why (see
+"Notifications").
 
 ### Notifications
 
 You do not need to watch a queue. You are notified when a submission does not pass, when a take-down
-or change is made to your slide type and why, and when your slide type goes live.
+or change is made to your slide type and why, and when your slide type goes live. Feedback deadlines,
+reminders and scoring flags reach you in your slide type's thread in `#slide-developer-feedback`
+(see "Developer ownership after go-live").
 
 - **Slack DM**: live.
 - **A reply in your original submission thread**: live.
@@ -710,8 +748,9 @@ visuals** fail a rule, the fleet fixes them itself where it can and tells the ow
 
 ## 8. Approval & change history
 
-**Dave is the sole approver of changes to this policy.** No change takes effect until Dave has
-approved it, and each approved change is recorded below.
+**Dave approves changes to this policy.** No change takes effect until Dave has approved it, and
+each approved change is recorded below. **One exception:** Amber updates and approves section 4,
+"Developer ownership after go-live", directly (delegated by Dave, 23 December 2026).
 
 | Version | Date | Change | Approved by |
 | --- | --- | --- | --- |
@@ -746,6 +785,7 @@ approved it, and each approved change is recorded below.
 | 1.28 | 8 December 2026 | Same scoring live and self-paced (SLPL-4266, Tony). A slide type scores the same way in a live presentation and in self-paced play (a self-paced presentation, Retake, an assignment or a course): the same answers give the same points, verdict (`CORRECT`, `WRONG`, partially correct or ungraded) and streak outcome. An outcome is a host-posted bonus in both modes or a graded answer in both; no speed bonus, point cap, point default, time limit or late cut-off in one mode only; points, verdict and streak never branch on the presenter round (`roundToken`, round state), `audiencePacing`, the attempt id or presentation version 0. The fleet QA check compares a live and a self-paced answer on every submit and resubmit, and a difference is a broken function (not passed). Slide types already live that break it keep running and are fixed through their own fix task or on their next update. Only three differences are allowed: the clock starts per learner self-paced (never 0, not restarted by a reload); the host can close a live round; and rules that depend on other participants (team scoring, one participant's action moving another's points, the round closing for everyone when one participant finishes it) apply only in live play, where the host settles points moved by others once at the end of the round, while self-paced scores the participant's own answers and every answer is still graded at submit in both modes (Tony, A4). Section 5 updated. | Dave |
 | 1.29 | 9 December 2026 | Every slide type developer must have a public AhaSlides Profile page (SLPL-4537, Dave). Public means name, headline and short bio filled and visibility Everyone (listed in the Library and searchable); "Anyone with the link" and "Only me" do not count. Slide Lab refuses Submit for review until the owning account has one, linking to Presenter app > Profile > Public profile. Approving a slide type adds a developer role to that profile, which puts the page live, with no separate profile review. Publish checks again: a profile hidden or removed since blocks publishing and updates. Developers with slide types already live get 30 days from when this version is signed off; after that their updates are refused, but live slide types stay up and are never unpublished for this. Slide types AhaSlides builds sit under one AhaSlides team profile. The Library slide type page and the slide picker show `By <developer name>` linking to the profile. Takes effect when this version is signed off. Sections 3 and 4 updated. | Dave |
 | 1.30 | 10 December 2026 | Quiz slide types award leaderboard points (SLPL-4632, Dave). A slide type with the Quiz Format, including one that is both Quiz and Game, must have Leaderboard points Yes, and a fresh slide with default settings must award more than 0 leaderboard points for a correct answer. The developer may offer presenter settings to change the points or set them to 0, but the default is never 0. Game, Audience input and Content slide types are unaffected. Slide Lab refuses a submit or resubmit of a Quiz-format slide type whose Leaderboard points is No; the fleet QA check tests that a fresh default-settings slide awards points, and failing it is a broken function (not passed). A slide type with no right answer to score is not a Quiz. Slide types already live that break it are brought into line by the fleet (fixed to award points by default, or their Format changed to Game when they have no right answer to score), with the owner told; they are not unpublished meanwhile, and this is the second exception to "Fixes are yours to make". The Quiz points test runs on every round, even on files unchanged since the last one. Takes effect when this version is signed off. Sections 2, 4 and 5 updated. | Dave |
+| 1.31 | 23 December 2026 | Developer ownership after go-live (Amber, 23 December 2026). Dave delegates updating and approving this section to Amber from now on (section 8). Section 4 "Feedback reaches the developer" is replaced by "Developer ownership after go-live": each live slide type has one thread in `#slide-developer-feedback` (renamed from `#project-slide-developer-feedback`) with its developer tagged once; community and picker comments are answered with Reply on the customer's comment; dislikes from 3 different people within 7 days open an issue; `#customer-requests` items get a yes, no or later decision with a reason within 3 working days (starting to build counts); `#customer-issues` bugs get a response within 1 working day and a fix within 5 or a dated plan. Clocks run only when the developer is personally @-tagged, with one reminder after a deadline. Bug ownership test and "likely slide, unconfirmed"; SDK, app and network problems are never the developer's. A disputed label pauses the clock for Amber to review. Scoring: on time 1, late 0.5, missed 0, over 30 days after 5 scored items; below 70% on confirmed bugs or 3 or more misses is flagged to Amber and may cost the right to publish new slide types; a confirmed bug with no fix or plan after 10 working days is flagged for take-down. Nothing is automatic. "Standards owners and take-down" and "Notifications" updated to match. | Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.

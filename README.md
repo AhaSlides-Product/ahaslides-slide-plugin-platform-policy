@@ -23,6 +23,6 @@ essentials, and **refresh the FAQ in `index.html` whenever the policy changes.**
 
 ## Changing the policy
 
-**Dave is the sole approver of changes.** No change takes effect until Dave has approved it. See the
+**Dave approves changes.** No change takes effect until Dave has approved it; Amber approves section 4, "Developer ownership after go-live", directly. See the
 _Approval & change history_ section at the end of [`POLICY.md`](./POLICY.md); every approved change
 adds a dated row and bumps the version.
