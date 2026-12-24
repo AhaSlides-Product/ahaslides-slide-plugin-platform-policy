@@ -1,7 +1,7 @@
 # AhaSlides Platform Policy
 
 - **Edition:** 1.0
-- **Version:** 1.0
+- **Version:** 1.0.1
 - **Applies to:** Every producer on AhaSlides (slide types, library games, courses, articles, templates)
 - **Last updated:** 24 December 2026
 - **Sole approver of changes:** Dave
@@ -51,8 +51,7 @@ Each kind of content has a **standard** under the core:
   slide type approval, makes the page live.
 - **Content AhaSlides owns**: it sits under the one **AhaSlides team profile**, which meets the same
   rule. It is not an exemption.
-- **Minimum age**: producers follow the AhaSlides Terms, which require everyone who uses AhaSlides
-  to be 16 or older. This policy adds no age rule of its own.
+- **Minimum age**: set by the [AhaSlides Terms](https://ahaslides.com/terms/).
 
 ## 4. Producer labels
 
@@ -258,6 +257,10 @@ channels.
   this text, so any fleet task that publishes, checks, labels, ranks or takes down user content, or
   changes the code or rules that do, is told to read this policy live and to name any rule a
   proposal breaks. This repo stays the one source; the rule page only points here.
+- **The public page follows this text.** https://ahaslides.com/platform-policy/ shows sections 1 to 9
+  of this policy, a public section 10 and the version history. Every approved change updates that
+  page in the same round, before it is called done. A check in this repo flags when the public
+  page's version differs from this file's.
 
 ## 11. Applying the core to today's standards (follow-up)
 
@@ -298,14 +301,14 @@ last two answer his questions and are settled when he approves the policy:
   decision.
 - **Yes:** outside slide developers start as Community, for the future third-party edition (POLICY 1).
 - **Not covered for now:** whether the earlier version stays live while an update is checked.
-- **Suggested, no separate age rule:** the Terms already require every user to be 16 or older (section 3).
+- **Suggested, no separate age rule:** the minimum age is set by the Terms (section 3).
 - **Suggested, no Report link, strikes or appeals for slide types:** ratings, comments and the dislike rule do
   the job (section 8). This also settles who takes a strike on Official content: no one.
 
 ### Library content (to come)
 
 - Dave's 20 Nov rule that under-16 and school-student accounts cannot publish gives way to the Terms'
-  minimum age of 16 (section 3).
+  minimum age (section 3).
 - Staff verification of profiles goes. The publish check replaces it, as for slide types.
 - Library standard rule: staff who publish under their own name are Verified, not Official. Official
   is set per item by the standard's owners.
@@ -330,6 +333,7 @@ approved it, and each approved change is recorded below.
 | 1.0 | 23 December 2026 | Still a draft. Beta becomes a slide type label only: games, courses and articles earn reach through the same proven test with no label (Dave, 22 Dec). The automatic Verified route counts proven items. The Community limit of 3 public items a day becomes a flood ceiling of 20 (Dave, 22 Dec). | Dave |
 | 1.0 | 23 December 2026 | Still a draft. Named AhaSlides Platform Policy. Slide type proposals (23 Dec): Dave said yes to Core team approval for Official slide types and to outside developers starting as Community, and left the old-version question out for now; suggested in answer to his questions: no age rule beyond the Terms' 16; and no Report link, strikes or appeals for slide types. Copyright address set from the Terms. Added the fleet rule page that points every fleet session here. | Dave |
 | 1.0 | 24 December 2026 | Approved by Dave: the policy is in force. The two suggestions (no age rule beyond the Terms; no Report link, strikes or appeals for slide types) are settled with it. | Dave |
+| 1.0.1 | 24 December 2026 | Minimum age now points to the AhaSlides Terms instead of restating them (Dave, 24 Dec). The public page at ahaslides.com/platform-policy/ follows every approved change, and a check flags when it falls behind. | Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
