@@ -11,6 +11,8 @@ above the standards. `POLICY.md` is the standard for slide types; a library cont
 come. The core defines each shared term once; a standard may be stricter, never looser. Dave approved
 it on 24 December 2026.
 
+The public page at <https://ahaslides.com/platform-policy/> shows `CORE.md` sections 1 to 9, a public section 10 and the version history; update it with every approved change (the `public-page-sync` workflow flags a version mismatch).
+
 ## Two formats, one source
 
 | Format | File | For |
