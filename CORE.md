@@ -1,7 +1,7 @@
 # AhaSlides Platform Policy
 
 - **Edition:** 1.0
-- **Version:** 1.0
+- **Version:** 1.0.1
 - **Applies to:** Every producer on AhaSlides (slide types, library games, courses, articles, templates)
 - **Last updated:** 24 December 2026
 - **Sole approver of changes:** Dave
@@ -171,8 +171,8 @@ removed**. It is **never listed or promoted**.
 
 - **When**: at submit or publish, and when public content is edited. Each standard says which checks
   run at which point, and may exempt content published before a rule took effect.
-- **Before the public version changes**: the check runs first. The earlier checked version stays
-  live meanwhile.
+- **Before the public version changes**: the check runs first. Each standard says whether the earlier
+  checked version stays live meanwhile; for slide types this is not covered for now (section 11).
 - **What it reads**: the title, description, body, images, links and the Profile.
 
 There are four outcomes:
@@ -285,7 +285,7 @@ Moves, with pointers left in place:
 - Add pointers from POLICY 1 "Applies to" and from POLICY 4 "one exception" to the core, section 7.
 - 6.1 enforcement: the copy check does not test body content today. POLICY 7 says whether fleet QA or
   the copy check enforces the 6.1 list.
-- Notifications: POLICY 4 lacks "held", strikes and appeal decisions. Add them, with the channels
+- Notifications: POLICY 4 lacks "held". Add it, with the channels
   (Slack DM, submission thread, email coming soon).
 - Refresh `index.html` and its FAQ for the core and for POLICY, with the version bump and the
   "Pending (Dave)" rows (POLICY 8).
@@ -330,6 +330,7 @@ approved it, and each approved change is recorded below.
 | 1.0 | 23 December 2026 | Still a draft. Beta becomes a slide type label only: games, courses and articles earn reach through the same proven test with no label (Dave, 22 Dec). The automatic Verified route counts proven items. The Community limit of 3 public items a day becomes a flood ceiling of 20 (Dave, 22 Dec). | Dave |
 | 1.0 | 23 December 2026 | Still a draft. Named AhaSlides Platform Policy. Slide type proposals (23 Dec): Dave said yes to Core team approval for Official slide types and to outside developers starting as Community, and left the old-version question out for now; suggested in answer to his questions: no age rule beyond the Terms' 16; and no Report link, strikes or appeals for slide types. Copyright address set from the Terms. Added the fleet rule page that points every fleet session here. | Dave |
 | 1.0 | 24 December 2026 | Approved by Dave: the policy is in force. The two suggestions (no age rule beyond the Terms; no Report link, strikes or appeals for slide types) are settled with it. | Dave |
+| 1.0.1 | 24 December 2026 | Two contradictions fixed, no new rule. Section 7 no longer says the earlier version always stays live during a check: each standard says so, and for slide types it is not covered for now, as Dave decided on 23 Dec. Section 11 no longer asks POLICY to add strike and appeal notices, since section 8 says slide types have none. | Pending (Dave) |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
