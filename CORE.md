@@ -301,7 +301,7 @@ last two answer his questions and are settled when he approves the policy:
   decision.
 - **Yes:** outside slide developers start as Community, for the future third-party edition (POLICY 1).
 - **Not covered for now:** whether the earlier version stays live while an update is checked.
-- **Suggested, no separate age rule:** the minimum age is set by the Terms (section 3).
+- **Suggested, no separate age rule:** the minimum age is set by the AhaSlides Terms; section 3 points there.
 - **Suggested, no Report link, strikes or appeals for slide types:** ratings, comments and the dislike rule do
   the job (section 8). This also settles who takes a strike on Official content: no one.
 
