@@ -1,0 +1,41 @@
+name: public-page-sync
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - CORE.md
+      - .github/workflows/public-page-sync.yml
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare versions
+        id: compare
+        run: |
+          set +e
+          out=$(scripts/check-public-page.sh 2>&1)
+          code=$?
+          echo "$out"
+          echo "message=$out" >> "$GITHUB_OUTPUT"
+          exit $code
+      - name: Open or update the issue
+        if: failure() && steps.compare.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MESSAGE: ${{ steps.compare.outputs.message }}
+        run: |
+          title="Public Platform Policy page is out of date"
+          body="$MESSAGE"$'\n\nUpdate https://ahaslides.com/platform-policy/ to match CORE.md. Failed run: '"$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          n=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq "map(select(.title==\"$title\"))[0].number // empty")
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
