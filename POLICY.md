@@ -1,9 +1,10 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.31
+- **Version:** 1.32
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
-- **Last updated:** 23 December 2026
+- **Standard under:** the [AhaSlides Platform Policy](./CORE.md) (the core), which wins where they differ
+- **Last updated:** 24 December 2026
 - **Approver of changes:** Dave (Amber for "Developer ownership after go-live" in section 4)
 
 > This is the canonical, agent-readable source of the policy. The human-readable,
@@ -13,10 +14,21 @@
 
 This first edition covers **internal slide developers** only: AhaSliders and trusted partners we
 have invited. You are welcome, and encouraged, to build, publish and improve slide types. These
-rules set a shared quality bar that the fleet checks for you, with no wait for a human review (one exception, section 4), not a gate to argue with.
+rules set a shared quality bar that the fleet checks for you, with no wait for a human review (two
+listed exceptions, section 4), not a gate to argue with.
+
+**This is the slide type standard under the core.** The [AhaSlides Platform Policy](./CORE.md) (the
+core) defines the rules every producer on AhaSlides shares: the public Profile, producer labels,
+proven content and the Beta label, content rules, automatic checks, take-down and notifications. This
+standard adds the rules that apply only to slide types. It may be stricter than the core, never
+looser; where the two differ, the core wins (core section 1).
 
 A future edition will open the platform to third-party developers, building on this one with
-stricter, more explicit clauses. Design your slide type as if that scrutiny is coming.
+stricter, more explicit clauses. Outside slide developers will **start as Community** (core section 4).
+Design your slide type as if that scrutiny is coming.
+
+**Minimum age.** Slide developers follow the AhaSlides Terms, which require everyone who uses
+AhaSlides to be 16 or older. This standard adds no age rule of its own (core section 3).
 
 ## 2. What you submit
 
@@ -174,7 +186,8 @@ in-repo build. The submission package in section 2 is required either way.
 
 **Every slide type developer must have a public AhaSlides Profile page.** Users see who built each
 slide type, and the page is how they find you. The rule takes effect when version 1.29 of this policy
-is signed off.
+is signed off. It is the core's Profile rule (core section 3); this section says when and where it is
+checked for slide types.
 
 - **What counts as public**: a Profile page on the AhaSlides account that owns the slide type, with
  its **name**, **headline** and **short bio** filled, and its visibility set to **Everyone** (listed
@@ -200,8 +213,9 @@ is signed off.
 
 ## 4. Approval and going live
 
-There is **no human QA or UI / UX review** of a submission, with one exception: a Gen 4 slide type
-that migrates an earlier-generation one (see below). The same process applies to **new slide
+There is **no human QA or UI / UX review** of a submission, with two listed exceptions where a person
+checks (core section 7): a Gen 4 slide type that migrates an earlier-generation one, and a change to an
+AhaSlides Official slide type (both below). The same process applies to **new slide
 types and to changes** to an existing one. Adding a Self-paced View to a slide type that is already
 live is a change: it goes through the same fleet checks, which test the new view (sections 5 and 6) as
 well as the views that already exist.
@@ -226,7 +240,8 @@ well as the views that already exist.
 The fleet also applies the UI / UX standard (section 6) in these checks, as advice, and it is the
 fleet's job to make sure every standard is met before a slide type goes live.
 
-**The answer is one of:**
+**The answer is one of** (the core's check outcomes, core section 7; a copy fix the fleet makes
+itself, section 7.7, is the core's "passed with fixes"):
 
 - **Pass**: approved. An **upload bundle** goes live automatically (the bundle and its hosted page).
  A **first-party (reference)** slide type goes live via its repo PR merge.
@@ -276,6 +291,12 @@ the fleet QA check**. It needs a **human QA check and approval** by a QA standar
 Amber) instead; the fleet copy check (section 7.7) still applies. The QA standard (section 5) and the
 UI / UX standard (section 6) still describe what the human checks.
 
+### A change to an AhaSlides Official slide type: Core team approval
+
+A change to an **AhaSlides Official** slide type (see "How slide types are labelled in the picker")
+needs **approval by the Core team** before it goes live (Dave, 30 November 2026). The fleet's checks
+still run as usual; a pass does not put the change live until the Core team approves it.
+
 ### Sample presentations
 
 When a new slide type is first published, or on approval if it has no publish step, AhaSlides
@@ -298,31 +319,47 @@ go-live**: an approved slide type goes live without waiting for them.
 ### Standards owners and take-down
 
 The QA standard, the UI / UX standard and the marketing standard stay published (sections 5, 6 and 7).
-**Lan, Lily, Amber and Trent keep the right to take down (unpublish) or change any slide type at any
-time** so that it meets the UI / UX, QA and Marketing standards. The developer is always told why.
+**Lan, Lily, Amber and Trent are this standard's owners.** Under the core's take-down rule (core
+section 8, "Take-down") they may take down (unpublish) or change any slide type at any time so that it
+meets the UI / UX, QA and Marketing standards. The developer is always told why.
 A confirmed bug left with no fix or dated plan for 10 working days flags the slide type for take-down
 (see "Developer ownership after go-live"); a standards owner decides, never an automatic rule.
 
+### No Report link, strikes or appeals
+
+Slide types have **no Report link**, and the core's strikes and appeals do not apply to them (core
+section 8). Ratings and comments do that job: dislikes from 3 different people within 7 days open an
+issue for the developer (see "Developer ownership after go-live"). A harmful or illegal slide type is
+handled by the owners' take-down right (above), and copyright complaints go to the address in core
+section 8, "Copyright". No one takes a strike, including for AhaSlides Official slide types.
+
 ### How slide types are labelled in the picker
 
-The Slide Picker shows who built each slide type and whether it has proven itself with users.
+The Slide Picker shows who built each slide type and whether it has proven itself with users. The
+labels are the core's one ladder (core section 4: AhaSlides Official, Verified, Community); this
+section says how each slide type is identified.
 
 - **AhaSlides Official**: slide types **submitted** by a Core team developer (**Lan, Amber or Lily**),
  and AhaSlides' own native slide types. The badge follows who submitted the slide type, not the
  developer name it shows. They show a **filled, solid-pink check seal** in the design system's Official
  colour, and an "Official" tooltip.
 - **Verified developer**: slide types submitted by every other developer show a **solid-pink check
- seal in outline** (full colour, not faded) and a "Verified developer" tooltip.
+ seal in outline** (full colour, not faded) and a "Verified developer" tooltip. Every developer this
+ edition covers is invited (section 1), so each is Verified.
+- **Community**: no label. Outside slide developers start as Community when a future edition opens
+ the platform to them (section 1), with the core's Community limits and its automatic route to
+ Verified (core section 4).
 - **Where the badge shows**: only next to the **developer name**, never next to the slide type's name
  or tile in the picker.
 - **Developer name of a Gen 4 rebuild**: a Gen 4 slide type that rebuilds a Gen 1 one keeps the
  developer name it was submitted with. It is not forced to "AhaSlides".
-- **Beta badge**: shown on slide types that are not Official until they prove themselves with users.
- Official slide types are never Beta. The Beta badge on a slide type **clears** when it has **100 or
- more hosts** AND either **80% or more positive ratings from at least 20 votes**, OR a **hosting rate
- at or above the median**. It **returns** if positive ratings fall **below 60%** (from at least 20
- votes). The state is recomputed automatically, with the ratings. Lan, Lily, Amber and Trent can force
- the Beta badge on or off for any slide type.
+- **Beta badge**: the core's proven test and Beta label (core section 5). A slide type that is not
+ Official shows Beta until it is proven; Official slide types are never Beta. For slide types, a
+ **user is a host**, the **usage rate is the hosting rate**, and a **positive rating is a thumbs up**.
+ The **hosting rate** is how often a pick in the Slide Picker leads to the slide type being hosted.
+ It counts only once the slide type has been **picked at least 200 times**; below
+ that it has no hosting rate, and the median is taken over the slide types that have one. Lan, Lily,
+ Amber and Trent can force the Beta badge on or off for any slide type that is not Official.
 - **No "New" badge.** The New badge is dropped from the picker.
 - **Developer profile link**: the slide picker and the slide type's Library page show
  `By <developer name>`, linking to the developer's public Profile page (section 3, "Your public
@@ -369,8 +406,10 @@ Nothing happens automatically: every flag is a human decision, and you are told 
 
 ### Notifications
 
-You do not need to watch a queue. You are notified when a submission does not pass, when a take-down
-or change is made to your slide type and why, and when your slide type goes live. Feedback deadlines,
+You do not need to watch a queue. Following the core (core section 9), you are notified when a
+submission does not pass, when it is held, when a take-down or change is made to your slide type and
+why, and when your slide type goes live. Slide types have no strikes or appeals (see "No Report link,
+strikes or appeals"), so there are no strike or appeal notices. Feedback deadlines,
 reminders and scoring flags reach you in your slide type's thread in `#slide-developer-feedback`
 (see "Developer ownership after go-live").
 
@@ -668,19 +707,24 @@ visuals** fail a rule, the fleet fixes them itself where it can and tells the ow
 
 ### 7.1 Rules for all copy: name, subheading and description
 
-- **Ethical.** No violence, sexual or offensive language, racism or swear words, including slang and puns.
-- **No other brands.** No product or company names, especially well-known SaaS brands, unless the word is also an everyday one. Exception: a slide type that genuinely works with a platform may name it, spelt exactly as the brand does (YouTube Quiz). Section 7.6 covers its visuals.
-- **No implied endorsement.** The name and copy must not suggest another company made or approved the slide type. Once third-party developers join, they must not imply AhaSlides made theirs.
-- **Clear English.** Natural English that a non-native speaker understands. US or British spelling are both fine, but use one consistently within a listing.
+**The core's listing copy rules apply** (core section 6.2): ethical, no other brands, no implied
+endorsement, clear English, true, safe for school, no links or contact details, no promo or ranking
+words, no price or plan words in the name or subheading, clean formatting and visual safety. A copy
+fail under one of them is cited as 7.1. For slide types they add:
+
+- **No other brands.** Especially well-known SaaS brands. A slide type that genuinely works with a platform may name it, spelt exactly as the brand does (YouTube Quiz). Section 7.6 covers its visuals.
+- **Clear English.** US or British spelling are both fine, but use one consistently within a listing.
 - **Related to how it works.** The copy must reflect how the slide type works or what it is used for. If it doesn't, the fleet fixes the copy where it can, as set out in section 7.7.
-- **Unique.** Not identical or confusingly close to an existing slide type, built-in or third-party.
-- **True.** It claims only what the slide does today. No "AI", "live" or "unlimited" unless that is true. Privacy claims too: say "anonymous" or "GDPR compliant" only if the slide really works that way.
-- **Safe for school.** Many presenters are teachers. No gambling words, and nothing unsuitable for under-13s. Not "Casino", "Slot Machine" or "Bet".
-- **No links or contact details.** No URLs, email addresses or social media handles in the name, subheading or description.
-- **No promo or ranking words.** No "best", "#1", "top", "new" or "ultimate".
-- **No price or plan words.** No "free", "sale" or "Pro only" in the name or subheading. Plan limits belong on the paywall, not in the listing.
-- **Clean formatting.** No emoji, ALL CAPS or repeated symbols ("!!!", "***").
+- **Unique.** Not identical or confusingly close to an existing slide type, built-in or third-party. A copied slide type does not pass: this is stricter than the core's quality rule (core section 6.3), which only stops it being listed.
+- **True.** No "AI", "live" or "unlimited" unless that is true.
+- **Safe for school.** Not "Casino", "Slot Machine" or "Bet".
+- **No price or plan words.** Plan limits belong on the paywall, not in the listing.
 - **Capitalisation.** The name is in Title Case, like a product name: Duck Race, Spinner Wheel, YouTube Quiz. The subheading and description use normal sentence capitalisation.
+
+**The core's "not allowed anywhere" list** (core section 6.1) applies to every slide type. The fleet
+copy check enforces it on the listing copy and visuals. Nothing checks a slide type's own built-in
+content against it automatically today; a slide type that breaks it is handled by the standards
+owners' take-down right (section 4).
 
 ### 7.2 Name
 
@@ -786,6 +830,7 @@ each approved change is recorded below. **One exception:** Amber updates and app
 | 1.29 | 9 December 2026 | Every slide type developer must have a public AhaSlides Profile page (SLPL-4537, Dave). Public means name, headline and short bio filled and visibility Everyone (listed in the Library and searchable); "Anyone with the link" and "Only me" do not count. Slide Lab refuses Submit for review until the owning account has one, linking to Presenter app > Profile > Public profile. Approving a slide type adds a developer role to that profile, which puts the page live, with no separate profile review. Publish checks again: a profile hidden or removed since blocks publishing and updates. Developers with slide types already live get 30 days from when this version is signed off; after that their updates are refused, but live slide types stay up and are never unpublished for this. Slide types AhaSlides builds sit under one AhaSlides team profile. The Library slide type page and the slide picker show `By <developer name>` linking to the profile. Takes effect when this version is signed off. Sections 3 and 4 updated. | Dave |
 | 1.30 | 10 December 2026 | Quiz slide types award leaderboard points (SLPL-4632, Dave). A slide type with the Quiz Format, including one that is both Quiz and Game, must have Leaderboard points Yes, and a fresh slide with default settings must award more than 0 leaderboard points for a correct answer. The developer may offer presenter settings to change the points or set them to 0, but the default is never 0. Game, Audience input and Content slide types are unaffected. Slide Lab refuses a submit or resubmit of a Quiz-format slide type whose Leaderboard points is No; the fleet QA check tests that a fresh default-settings slide awards points, and failing it is a broken function (not passed). A slide type with no right answer to score is not a Quiz. Slide types already live that break it are brought into line by the fleet (fixed to award points by default, or their Format changed to Game when they have no right answer to score), with the owner told; they are not unpublished meanwhile, and this is the second exception to "Fixes are yours to make". The Quiz points test runs on every round, even on files unchanged since the last one. Takes effect when this version is signed off. Sections 2, 4 and 5 updated. | Dave |
 | 1.31 | 23 December 2026 | Developer ownership after go-live (Amber, 23 December 2026). Dave delegates updating and approving this section to Amber from now on (section 8). Section 4 "Feedback reaches the developer" is replaced by "Developer ownership after go-live": each live slide type has one thread in `#slide-developer-feedback` (renamed from `#project-slide-developer-feedback`) with its developer tagged once; community and picker comments are answered with Reply on the customer's comment; dislikes from 3 different people within 7 days open an issue; `#customer-requests` items get a yes, no or later decision with a reason within 3 working days (starting to build counts); `#customer-issues` bugs get a response within 1 working day and a fix within 5 or a dated plan. Clocks run only when the developer is personally @-tagged, with one reminder after a deadline. Bug ownership test and "likely slide, unconfirmed"; SDK, app and network problems are never the developer's. A disputed label pauses the clock for Amber to review. Scoring: on time 1, late 0.5, missed 0, over 30 days after 5 scored items; below 70% on confirmed bugs or 3 or more misses is flagged to Amber and may cost the right to publish new slide types; a confirmed bug with no fix or plan after 10 working days is flagged for take-down. Nothing is automatic. "Standards owners and take-down" and "Notifications" updated to match. | Dave |
+| 1.32 | 24 December 2026 | Aligned with the AhaSlides Platform Policy core (CORE.md, approved by Dave on 24 December 2026, LASP-146). This is now the slide type standard under the core, and the core wins where they differ (header and section 1). Shared rules become pointers to the core: the public Profile (section 3), producer labels, the Beta rule, take-down and notifications (section 4), and the listing copy rules (section 7.1). Slide-only rules stay. Section 4 states that a hosting rate counts only after 200 picks in the Slide Picker, as the graduation code does, and that the owners force Beta only on slide types that are not Official. Section 7.1 keeps its slide-only lines and "Unique", which is stricter than core 6.3, and says the fleet copy check enforces the core's 6.1 list on listing copy and visuals while a slide type's own content is not checked automatically. Notifications add "held". Decided slide type points: a change to an AhaSlides Official slide type needs Core team approval before it goes live, a named human check next to the Gen 4 migration check (Dave, 30 November and 23 December 2026); outside slide developers start as Community (section 1); no age rule beyond the Terms' 16 (section 1); no Report link, strikes or appeals for slide types, with ratings, comments, the dislike rule and the owners' take-down doing the job (section 4). No other rule changes. Sections 1, 3, 4 and 7.1 updated. | Pending (Dave) |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
