@@ -334,8 +334,9 @@ go-live**: an approved slide type goes live without waiting for them.
 The QA standard, the UI / UX standard and the marketing standard stay published (sections 5, 6 and 7).
 **Lan, Lily, Amber and Trent keep the right to take down (unpublish) or change any slide type at any
 time** so that it meets the UI / UX, QA and Marketing standards. The developer is always told why.
-A confirmed bug left with no fix or dated plan for 10 working days flags the slide type for take-down
-(see "Developer ownership after go-live"); a standards owner decides, never an automatic rule.
+A confirmed bug left with no fix or dated plan for 10 working days, or a dated plan more than 5
+working days overdue with no fix, flags the slide type for take-down (see "Developer ownership after
+go-live"); a standards owner decides, never an automatic rule.
 
 ### How slide types are labelled in the picker
 
@@ -631,7 +632,8 @@ fullscreen desktop. A new Gen4 slide type without a working one does not pass. T
 
 ## 6. UI / UX standard (owner: Lan)
 
-Lan owns this standard. The fleet checks it on every submission; no human reviews it. The fleet's
+Lan owns this standard. The fleet checks it on every submission; no human needs to review it, but Lan
+can still vote on a round, and a UI / UX change request sends it back as not passed (section 4). The fleet's
 design-system, layout, style and taste findings against this standard are **advice** in the check's
 notes and never reject a submission on their own; a keyboard-only failure (Accessibility, below) is a
 broken function and does (section 4). Lan and the other standards owners can still
