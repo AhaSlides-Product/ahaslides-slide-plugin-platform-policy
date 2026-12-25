@@ -1,9 +1,9 @@
 # AhaSlides slide plugin platform policy
 
 - **Edition:** 1.0 (internal)
-- **Version:** 1.32
+- **Version:** 1.33
 - **Applies to:** Internal slide developers: AhaSliders and trusted partners
-- **Last updated:** 23 December 2026
+- **Last updated:** 25 December 2026
 - **Approver of changes:** Dave (Amber for "Developer ownership after go-live" in section 4)
 
 > This is the canonical, agent-readable source of the policy. The human-readable,
@@ -151,24 +151,33 @@ There are two ways to submit a slide type:
 
 - **Via Agent Fleet**: in the slide-types channel, ask the AhaSlides agent to submit your slide
  type; it gathers the submission package and files it for you.
-- **Via the web interface**: sign in to the developer portal at
- `staging-slides-marketplace.ahaslides.io/developer` and use **Submit new slide type**. The form is
- self-explanatory (and may change).
+- **Via the web interface**: sign in to the developer portal, Slide Lab, at
+ `slide-lab.ahaslides.io/developer` with your `@ahaslides.com` Google account and use **Submit new
+ slide type**. The form is self-explanatory (and may change).
+
+**A slide type that has gone live is resubmitted from its original thread.** Slide Lab refuses a
+resubmit of a launched slide type from a different Slack thread, so its history stays in one place.
+
+**A feedback round never goes live.** A submission marked as not final gets the fleet's checks and
+notes, then closes as not passed whatever the result. Submit as final when you want it to go live.
 
 ### The two submission types
 
 Whichever method you use, you choose a submission type:
 
-- **Upload bundle**: pick this if you built the slide type **outside** the repo and already have its
- HTML files (`presenter.html`, `audience.html`, `settings.html`) ready to upload. You attach the
- bundle files directly, including the Self-paced View file (`self-paced-view.html`; required for a new
- Gen4 slide type, see section 2).
+- **Hosted page** (the default, a Gen4 slide type): pick this if the slide type lives on a page
+ built on the slide platform. Give its page ID; Slide Lab fills in the rest from its catalogue
+ entry and takes a snapshot of the page's files when you submit (assets such as audio, images, fonts
+ and video are recorded by size and hash, every other file is copied). The checks approve that
+ snapshot. The page carries every view, including the Self-paced View (`self-paced-view.html`;
+ required for a new Gen4 slide type, see section 2).
 - **First-party (reference)**: pick this if you built it **inside** the AhaSlides repo. Instead of
- uploading files you link its live implementation, and a **Pick from the repo** dropdown can auto-fill
+ a page you link its live implementation, and a **Pick from the repo** dropdown can auto-fill
  the fields. It goes live via its repo PR merge. Approval here is the fleet's checks passing (section 4).
 
-The difference is only in *how the implementation reaches us*: upload the files, or reference a live
-in-repo build. The submission package in section 2 is required either way.
+The difference is only in *how the implementation reaches us*: a snapshot of a hosted page, or a
+reference to a live in-repo build. The submission package in section 2 is required either way.
+Uploading bundle files is no longer offered.
 
 ### Your public Profile page (required)
 
@@ -200,14 +209,17 @@ is signed off.
 
 ## 4. Approval and going live
 
-There is **no human QA or UI / UX review** of a submission, with one exception: a Gen 4 slide type
-that migrates an earlier-generation one (see below). The same process applies to **new slide
-types and to changes** to an existing one, and both are published automatically once approved (see
-"Publishing: automatic once approved"). Adding a Self-paced View to a slide type that is already
+There is **no required human QA or UI / UX review** of a submission, with one exception: a Gen 4
+slide type that replaces a Gen 1 slide type (see below). The same process applies to **new slide
+types and to changes** to an existing one. Adding a Self-paced View to a slide type that is already
 live is a change: it goes through the same fleet checks, which test the new view (sections 5 and 6) as
 well as the views that already exist.
 
 **Submit any time.** There is no weekly review rhythm and no reviewer queue to wait for.
+
+**Standards owners can still vote.** Lily and Amber (QA) and Lan (UI / UX) can vote on any round in
+Slide Lab. A QA vote in the round decides the QA result in place of the fleet QA check's verdict, and
+a UI / UX change request sends the round back as not passed, with its notes.
 
 **A submission is approved when the fleet's checks pass:**
 
@@ -216,8 +228,9 @@ well as the views that already exist.
  create and edit, SDK compliance, and correct real-time and persistent data). It applies the QA
  standard (section 5) and rejects only a broken function (see "When the fleet QA check runs, and what it can reject").
 - **The fleet copy check** (section 7.7). It applies the marketing standard (section 7).
-- **The scoring check**: Slide Lab runs the slide type's answer handler on a sample answer and checks
- that the result matches its Leaderboard points field (section 5, "Scoring matches Leaderboard points").
+- **The scoring check**: part of the fleet QA check. The fleet runs the slide type's answer handler
+ on sample answers and checks that the result matches its Leaderboard points field (section 5,
+ "Scoring matches Leaderboard points").
 - **The Quiz points rule**: Slide Lab refuses a submit or resubmit of a slide type with the Quiz Format
  whose Leaderboard points field is No, naming the rule. The fleet QA check also
  adds a fresh slide of the type with default settings and answers it correctly: if that answer awards
@@ -227,15 +240,27 @@ well as the views that already exist.
 The fleet also applies the UI / UX standard (section 6) in these checks, as advice, and it is the
 fleet's job to make sure every standard is met before a slide type goes live.
 
+**Slide Lab also refuses a render-blocking stylesheet.** Like the Quiz points rule, this refusal
+comes before any check runs: a submit or resubmit of a hosted page whose entry HTML loads a stylesheet
+from another origin in its `<head>` (a `<link rel="stylesheet">` or a CSS `@import`) is refused,
+naming each file and line; load the web font in the background instead. The design-system tokens on
+the AhaSlides assets CDN are the one origin allowed. The same check runs again at publish.
+
 **The answer is one of:**
 
-- **Pass**: approved. The slide type is published automatically, its **first version** and every
- **later update** alike (see "Publishing: automatic once approved"). A **first-party (reference)**
- slide type goes live via its repo PR merge.
+- **Pass**: approved. A **hosted page** is published automatically: Slide Lab publishes the
+ approved version, a first version or an update, with no person pressing Publish, and the live
+ version keeps serving until the new one is published. Every publish precondition still applies
+ (for example the stylesheet check above and, for a slide type that replaces a Gen 3 one, the
+ Examples check below). If one refuses, nothing is published, you are told why, and the version
+ waits on Slide Lab's Publish tab for a reviewer; a failure on Slide Lab's own side is retried for up
+ to 24 hours. A **first-party (reference)** slide type goes live via its repo PR merge, and a slide
+ type that has been taken down or unpublished, or an update of one, is never published automatically:
+ republishing it stays with a person.
 - **Not passed**: always with comments naming the **broken function** (or, for the copy check, the
  failing rule and its subsection, section 7.7), **why** it fails and **what to change**. Fix it and resubmit.
-- **Held**: nothing for you to fix; a fleet-owned guarantee (section 5) fails. The slide type is
- approved once the fleet makes it work, and it is never charged to you as not passed.
+- **Held**: nothing for you to fix; a fleet-owned guarantee (section 5) fails. The slide type goes
+ live once the fleet makes it work, and it is never charged to you as not passed.
 
 - **Fixes are yours to make.** The fleet will not fix the issues for you. The one exception is
  marketing copy: the fleet fixes any copy that fails section 7 itself where it can, and notes the
@@ -246,19 +271,7 @@ fleet's job to make sure every standard is met before a slide type goes live.
  unless you ask it to. The fleet-owned guarantees (section 5) are the one exception: making those work
  is the fleet's job.
 - **Track your submission.** Check your submission's status and the fleet's feedback any time in the
- developer portal at `staging-slides-marketplace.ahaslides.io/developer`.
-
-### Publishing: automatic once approved
-
-- **Every version is published automatically.** Once approved, a new slide type's first version and
- every later update of a live slide type are published (the bundle and its hosted page). No one needs
- to press Publish.
-- **The live version keeps serving** until the update is published.
-- **Publish checks still apply.** Automatic publishing runs the same checks as a manual publish. If one
- fails, nothing is published and the approved version waits for a QA reviewer to publish it; the
- reason shows in the developer portal.
-- **Not published automatically:** a slide type that is taken down or unpublished, or an update of
- one. These wait for a QA reviewer, and republishing stays with a person.
+ developer portal at `slide-lab.ahaslides.io/developer`.
 
 ### When the fleet QA check runs, and what it can reject
 
@@ -267,7 +280,7 @@ fleet's job to make sure every standard is met before a slide type goes live.
  Slack or anywhere else, never starts a QA check.
 - **Only a broken function rejects.** A submission is not passed only when something does not work:
  an edge case that breaks it, or a control that cannot be reached or operated by keyboard. A failing
- fleet-owned guarantee (section 5) also holds approval and publishing until the fleet makes it work, but it is never
+ fleet-owned guarantee (section 5) also holds go-live until the fleet makes it work, but it is never
  charged to you as a not-passed result. Design-system, layout, style and taste findings
  (section 6) are **advice**: they are written in the check's notes for you to consider, and never
  reject a submission on their own.
@@ -283,19 +296,27 @@ fleet's job to make sure every standard is met before a slide type goes live.
  the same place. If it happens there too, it is a platform bug: it goes to the platform owners and is
  never charged to the developer.
 
-### A Gen 4 slide type that migrates an earlier one: human check
+### A Gen 4 slide type that migrates an earlier one
 
-A Gen 4 slide type that migrates (replaces) an earlier-generation slide type (Gen 1 or Gen 3) **skips
-the fleet QA check**. It needs a **human QA check and approval** by a QA standard owner (Lily or
-Amber) instead; the fleet copy check (section 7.7) still applies. The QA standard (section 5) and the
-UI / UX standard (section 6) still describe what the human checks.
+A Gen 4 slide type that migrates (replaces) an earlier-generation slide type gets the fleet QA check
+and the fleet copy check (section 7.7) like any other submission.
+
+- **Replacing a Gen 1 slide type: human QA vote.** A fleet QA pass is not enough on its own: the
+  round also waits for a **QA vote** by a QA standard owner (Lily or Amber) before it is approved.
+  The QA standard (section 5) and the UI / UX standard (section 6) describe what they check.
+- **Replacing a Gen 3 slide type**: approved on the fleet's checks alone, like any other submission.
+- **Examples carry across.** The slide picker shows a slide type's Examples only from its own
+  manifest, so a slide type that replaces a Gen 3 one must carry at least as many Examples (template
+  links, each with a screenshot) as the Gen 3 entry has. Slide Lab refuses to publish it until it does,
+  unless the update moves to a new page (see "Sample presentations"). The fleet checks the same at
+  submit and resubmit, and holds the submission when they are missing.
 
 ### Sample presentations
 
 When a new slide type is first published, or on approval if it has no publish step, AhaSlides
 **automatically creates sample presentations** until it has **5**, each showing a **different use
 case**, and saves them as the slide type's samples. You do not need to make them. Samples **do not hold
-publishing**: an approved slide type is published without waiting for them.
+go-live**: an approved slide type goes live without waiting for them.
 
 - Each sample is a real AhaSlides presentation that uses the slide type.
 - Each of the 5 samples shows a genuinely different way of using the slide type, not a variation on
@@ -314,8 +335,9 @@ publishing**: an approved slide type is published without waiting for them.
 The QA standard, the UI / UX standard and the marketing standard stay published (sections 5, 6 and 7).
 **Lan, Lily, Amber and Trent keep the right to take down (unpublish) or change any slide type at any
 time** so that it meets the UI / UX, QA and Marketing standards. The developer is always told why.
-A confirmed bug left with no fix or dated plan for 10 working days flags the slide type for take-down
-(see "Developer ownership after go-live"); a standards owner decides, never an automatic rule.
+A confirmed bug left with no fix or dated plan for 10 working days, or a dated plan more than 5
+working days overdue with no fix, flags the slide type for take-down (see "Developer ownership after
+go-live"); a standards owner decides, never an automatic rule.
 
 ### How slide types are labelled in the picker
 
@@ -350,17 +372,23 @@ its problems are fixed by them.
 **How feedback reaches you.** Each slide type has one thread in `#slide-developer-feedback`, and you
 are tagged once at the top. Into it go:
 
-- **Slide picker and community comments.** Answer with **Reply** on the customer's comment on the
-  community, not a new post, or the customer gets no notice.
+- **Slide picker and community comments.** Respond within **1 working day**. Answer with **Reply**
+  on the customer's comment on the community, not a new post, or the customer gets no notice. A
+  rating with text and a bug report not yet confirmed as yours count as comments.
 - **Likes and dislikes.** Untagged, nothing to do per vote. Dislikes from **3 different people within
-  7 days** open an issue for you.
+  7 days** open an issue for you: respond within **1 working day**.
 - **Requests from `#customer-requests`.** Decide yes, no or later, with a reason, within **3 working
   days**. Starting to build it counts.
 - **Bugs from `#customer-issues` traced to your slide type.** Respond within **1 working day**, then
   fix it within **5 working days** or post a dated plan.
 
-A clock runs only when **you personally are @-tagged** on that item. When a deadline passes, you get
-**one reminder** in your thread.
+**When a clock runs.** A clock runs when **you personally are @-tagged** on that item. An item that
+arrives untagged is given, by the fleet's daily run, to the one developer tagged at the top of its
+thread, and its clock starts from that run. A team tag, or no developer tagged at the top, starts no
+clock. Only your own reply counts: an answer from support, product or a bot does not stop your clock.
+
+**Reminders.** You get a reminder in your thread on the day a deadline falls due, and one more on the
+next working day if it was missed. There is at most one reminder post per thread per day.
 
 **What is yours.** A bug is yours when the error and the Slide Lab preview point to your slide type,
 your own new version fixes it, or you confirm it. Otherwise it is **"likely slide, unconfirmed"**:
@@ -370,23 +398,27 @@ announce the fix to the customer yourself, with **Reply** on their comment.
 **Disputes.** Disagree with a label? Reply in the thread: the clock pauses and Amber reviews it. If
 you are right, the item is relabelled and no miss is counted.
 
-**How it is scored.** Each deadline scores **on time 1, late 0.5, missed 0**, over the last 30 days,
-starting after 5 scored items.
+**How it is scored.** Each deadline scores **on time 1, late 0.5, missed 0**, over the last 30 days.
+Your rate is shown once you have 3 scored deadlines: **Trusted** at 85% or more, **Watch** at 70% or
+more, **At risk** below that. No flag is raised until you have 5 scored items.
 
-- **Below 70% on confirmed bugs, or 3 or more misses:** flagged to Amber; you may lose the right to
-  publish new slide types.
-- **A confirmed bug with no fix or plan after 10 working days:** the slide type is flagged for
-  take-down (see "Standards owners and take-down" above).
+- **Confirmed-bug deadlines below 70% (over at least 4), or 3 or more missed confirmed-bug deadlines
+  in 30 days:** flagged to Amber; you may lose the right to publish new slide types. When your rate is
+  back at 85% or more, restoring it is proposed to Amber.
+- **A confirmed bug with no fix or plan after 10 working days, or a dated plan more than 5 working
+  days overdue with no fix:** the slide type is flagged for take-down (see "Standards owners and
+  take-down" above).
 
-Nothing happens automatically: every flag is a human decision, and you are told why (see
-"Notifications").
+Nothing happens automatically: every flag goes to Amber as a human decision, and you are told why
+(see "Notifications").
 
 ### Notifications
 
-You do not need to watch a queue. You are notified when a submission does not pass, when a take-down
-or change is made to your slide type and why, and when your slide type goes live. Feedback deadlines,
-reminders and scoring flags reach you in your slide type's thread in `#slide-developer-feedback`
-(see "Developer ownership after go-live").
+You do not need to watch a queue. You are notified when a submission does not pass, when it is
+approved, when an approved version could not be published automatically and why, when a take-down
+or change is made to your slide type and why, and when your slide type goes live. Feedback deadlines
+and reminders reach you in your slide type's thread in `#slide-developer-feedback`; a scoring flag
+goes to Amber, and you are told her decision and why (see "Developer ownership after go-live").
 
 - **Slack DM**: live.
 - **A reply in your original submission thread**: live.
@@ -395,7 +427,7 @@ reminders and scoring flags reach you in your slide type's thread in `#slide-dev
 ## 5. QA standard (owners: Lily and Amber)
 
 Lily and Amber own this standard. The fleet checks it on every submission and resubmission; no human
-reviews it, except for a Gen 4 slide type that migrates an earlier one (section 4). Only a broken
+needs to review it, except for the QA vote on a Gen 4 slide type that replaces a Gen 1 one (section 4). Only a broken
 function fails it, under the rules in section 4 ("When the fleet QA check runs, and what it can reject").
 
 A slide type **must**:
@@ -422,7 +454,7 @@ The Leaderboard points field decides. A Yes slide type reaches the leaderboard t
 search keyword, or by opting its slides in to leaderboard scoring (the manifest setting
 `enableLeaderboardScoring`, for a slide type that must not carry `Scored`); a No slide type uses neither.
 
-**Slide Lab checks it on every submit and resubmit.** The scoring check runs the slide
+**The fleet QA check checks it on every submit and resubmit.** Its scoring check runs the slide
 type's answer handler on sample answers and compares the result with the field. A Leaderboard
 points No slide type that scores is a broken function: the submission is not passed, with the answer path and the result it returned. A Yes slide
 type that no sample answer scores is flagged in the check's notes, because the sample cannot know
@@ -601,7 +633,8 @@ fullscreen desktop. A new Gen4 slide type without a working one does not pass. T
 
 ## 6. UI / UX standard (owner: Lan)
 
-Lan owns this standard. The fleet checks it on every submission; no human reviews it. The fleet's
+Lan owns this standard. The fleet checks it on every submission; no human needs to review it, but Lan
+can still vote on a round, and a UI / UX change request sends it back as not passed (section 4). The fleet's
 design-system, layout, style and taste findings against this standard are **advice** in the check's
 notes and never reject a submission on their own; a keyboard-only failure (Accessibility, below) is a
 broken function and does (section 4). Lan and the other standards owners can still
@@ -800,7 +833,8 @@ each approved change is recorded below. **One exception:** Amber updates and app
 | 1.29 | 9 December 2026 | Every slide type developer must have a public AhaSlides Profile page (SLPL-4537, Dave). Public means name, headline and short bio filled and visibility Everyone (listed in the Library and searchable); "Anyone with the link" and "Only me" do not count. Slide Lab refuses Submit for review until the owning account has one, linking to Presenter app > Profile > Public profile. Approving a slide type adds a developer role to that profile, which puts the page live, with no separate profile review. Publish checks again: a profile hidden or removed since blocks publishing and updates. Developers with slide types already live get 30 days from when this version is signed off; after that their updates are refused, but live slide types stay up and are never unpublished for this. Slide types AhaSlides builds sit under one AhaSlides team profile. The Library slide type page and the slide picker show `By <developer name>` linking to the profile. Takes effect when this version is signed off. Sections 3 and 4 updated. | Dave |
 | 1.30 | 10 December 2026 | Quiz slide types award leaderboard points (SLPL-4632, Dave). A slide type with the Quiz Format, including one that is both Quiz and Game, must have Leaderboard points Yes, and a fresh slide with default settings must award more than 0 leaderboard points for a correct answer. The developer may offer presenter settings to change the points or set them to 0, but the default is never 0. Game, Audience input and Content slide types are unaffected. Slide Lab refuses a submit or resubmit of a Quiz-format slide type whose Leaderboard points is No; the fleet QA check tests that a fresh default-settings slide awards points, and failing it is a broken function (not passed). A slide type with no right answer to score is not a Quiz. Slide types already live that break it are brought into line by the fleet (fixed to award points by default, or their Format changed to Game when they have no right answer to score), with the owner told; they are not unpublished meanwhile, and this is the second exception to "Fixes are yours to make". The Quiz points test runs on every round, even on files unchanged since the last one. Takes effect when this version is signed off. Sections 2, 4 and 5 updated. | Dave |
 | 1.31 | 23 December 2026 | Developer ownership after go-live (Amber, 23 December 2026). Dave delegates updating and approving this section to Amber from now on (section 8). Section 4 "Feedback reaches the developer" is replaced by "Developer ownership after go-live": each live slide type has one thread in `#slide-developer-feedback` (renamed from `#project-slide-developer-feedback`) with its developer tagged once; community and picker comments are answered with Reply on the customer's comment; dislikes from 3 different people within 7 days open an issue; `#customer-requests` items get a yes, no or later decision with a reason within 3 working days (starting to build counts); `#customer-issues` bugs get a response within 1 working day and a fix within 5 or a dated plan. Clocks run only when the developer is personally @-tagged, with one reminder after a deadline. Bug ownership test and "likely slide, unconfirmed"; SDK, app and network problems are never the developer's. A disputed label pauses the clock for Amber to review. Scoring: on time 1, late 0.5, missed 0, over 30 days after 5 scored items; below 70% on confirmed bugs or 3 or more misses is flagged to Amber and may cost the right to publish new slide types; a confirmed bug with no fix or plan after 10 working days is flagged for take-down. Nothing is automatic. "Standards owners and take-down" and "Notifications" updated to match. | Dave |
-| 1.32 | 23 December 2026 | Publishing is automatic once approved (SLPL-2099, Amber). Once the fleet QA check and copy check approve a slide type, its first version and every later update of a live slide type are published automatically, with no one pressing Publish; the live version keeps serving until the update is published. Automatic publishing runs the same publish checks as a manual publish; if one fails, nothing is published and the approved version waits for a QA reviewer. A slide type that is taken down or unpublished, or an update of one, is never published automatically, and republishing stays with a person. Replaces "an upload bundle goes live automatically" and the human-only publishing rule (slide-type-creator #2802). Matching code: slide-type-creator PRs #2891 and #2915 (`AUTO_PUBLISH_FIRST_VERSION`, `AUTO_PUBLISH_UPDATES`). Section 4 updated. | Pending - Dave |
+| 1.32 | 24 December 2026 | Policy matched to how submission, approval and feedback run today (SLPL-5882, Amber). Section 3: the developer portal is Slide Lab at `slide-lab.ahaslides.io/developer` (was `staging-slides-marketplace.ahaslides.io`); the submission types are Hosted page (default, Gen4: Slide Lab snapshots the page's files) and First-party (reference), as Upload bundle is no longer offered; a launched slide type is resubmitted from its original thread; a not-final feedback round never goes live. Section 4: a passed hosted page is published automatically by Slide Lab (first version and updates), a refused publish waits on the Publish tab for a reviewer and is retried for up to 24 hours when the failure is Slide Lab's own; standards owners (Lily and Amber for QA, Lan for UI / UX) can still vote on a round; the scoring check is part of the fleet QA check, not a Slide Lab gate; Slide Lab refuses a render-blocking cross-origin stylesheet at submit and publish; a Gen 4 slide type replacing a Gen 1 one gets the fleet QA check plus a QA vote by Lily or Amber, one replacing a Gen 3 one is approved on the fleet's checks, and a Gen 3 replacement must carry its Examples across before it can be published. Notifications add approval and an automatic publish that could not go through; scoring flags go to Amber. "Developer ownership after go-live": comments and dislike issues have a 1 working day response clock; untagged items go to the developer tagged at the top of the thread; a reminder on the due day and one the day after a miss; the rate shows from 3 scored deadlines (Trusted 85%, Watch 70%) and flags need 5 scored items; the publish flag counts confirmed-bug deadlines only (below 70% over at least 4, or 3 missed), with a restore proposal at 85%; a dated plan 5 working days overdue also flags take-down. Section 5 updated to match. | Dave |
+| 1.33 | 25 December 2026 | Slide types that have been unpublished are never published automatically (SLPL-2099, Amber). Automatic publishing already skipped a slide type that has been taken down; the policy now also says it skips one that has been unpublished, and an update of either, and that republishing stays with a person. This is how Slide Lab already works. Section 4 updated. | Pending - Dave |
 
 To propose a change: raise it, have it drafted, and route it to Dave for approval. Once approved, add
 a dated row here and bump the version.
